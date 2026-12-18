@@ -1024,6 +1024,10 @@ footer:has(.tsp-ft){padding-top:42px!important}
 [data-page="Story"] #manifest>div:last-child>span{padding:13px 0;border-top:1px solid #2A2D30;white-space:nowrap!important}
 [data-page="Story"] #manifest>div:last-child>span:last-child{border-bottom:1px solid #2A2D30}
 }
+/* 18 dec 22:25 Story #stoel: foto verder uitgezoomd, lege stoel in beeld */
+@media (max-width:760px){
+[data-page="Story"] #stoel>img.tsp-parallax{height:min(60%,calc(100vw * 608 / 1080 * 1.45))!important;object-position:18% 60%!important}
+}
 
 /* CONV-MOBILE v1 end */
 .tsp-fx{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:9990}.tsp-bagn{display:inline-block;transform-origin:50% 60%}
