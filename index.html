@@ -872,6 +872,28 @@ footer:has(.tsp-ft){padding-top:42px!important}
 [data-page="Product"] #top .tsp-pstrip{padding-bottom:0!important;margin-top:-12px!important;margin-bottom:-8px!important}
 [data-page="Product"] #top .tsp-pstrip nav.ps{height:34px!important}
 }
+/* 18 dec 21:25 Full Armor (≤760): één scherm. Kop + kleuren boven, model smal links, compacte rijen rechts, knop onder */
+@media (max-width:760px){
+[data-page="Product"] #armor{padding-top:18px!important;padding-bottom:20px!important}
+[data-page="Product"] #armor>div{display:grid!important;grid-template-columns:36% minmax(0,1fr);column-gap:14px!important;row-gap:0!important;align-items:stretch!important}
+[data-page="Product"] #armor>div>div:first-child{grid-column:1;grid-row:3/8;aspect-ratio:auto!important;height:auto!important;max-height:none!important;width:100%!important;flex:none!important;margin-top:4px}
+[data-page="Product"] #armor>div>div:nth-child(2){display:contents!important}
+[data-page="Product"] #armor h2{grid-column:1/-1;grid-row:1;font-size:22px!important;line-height:1.1!important}
+[data-page="Product"] #armor [role="radiogroup"][aria-label="Color"]{grid-column:1/-1;grid-row:2;margin:12px 0 10px!important;flex-wrap:nowrap!important;gap:8px!important}
+[data-page="Product"] #armor [role="radiogroup"][aria-label="Color"]>button{flex:1 1 0!important;min-height:36px!important;height:36px!important;padding:0 8px!important;justify-content:center!important;font-size:10px!important}
+[data-page="Product"] #armor [style*="grid-template-columns: 48px"]{grid-column:2;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:6px 8px!important;padding:8px 0!important;align-items:center!important}
+[data-page="Product"] #armor [style*="grid-template-columns: 48px"]>:nth-child(1){display:none!important}
+[data-page="Product"] #armor [style*="grid-template-columns: 48px"]>:nth-child(2){display:contents!important}
+[data-page="Product"] #armor [style*="grid-template-columns: 48px"]>:nth-child(2)>a{grid-column:1;grid-row:1;font-size:9.5px!important;letter-spacing:.16em!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-page="Product"] #armor [style*="grid-template-columns: 48px"]>:nth-child(2)>span:nth-child(2){display:none!important}
+[data-page="Product"] #armor [style*="grid-template-columns: 48px"]>:nth-child(2)>span:nth-child(3){grid-column:1;grid-row:2;gap:4px!important;flex-wrap:nowrap!important}
+[data-page="Product"] #armor [style*="grid-template-columns: 48px"]>:nth-child(2)>span:nth-child(3)>span{min-width:24px!important;padding:3px 0!important;font-size:9px!important}
+[data-page="Product"] #armor [style*="grid-template-columns: 48px"]>:nth-child(3){grid-column:2!important;grid-row:2!important;justify-self:end;align-self:center!important;gap:3px!important}
+[data-page="Product"] #armor [style*="grid-template-columns: 48px"]>:nth-child(3)>button{width:18px!important;height:18px!important;min-width:0!important;min-height:0!important}
+[data-page="Product"] #armor [style*="grid-template-columns: 48px"]>:nth-child(4){grid-column:2!important;grid-row:1!important;justify-self:end;font-size:11px!important;min-width:0!important}
+[data-page="Product"] #armor .tsp-cta{grid-column:1/-1;margin-top:14px!important;min-height:48px!important;padding:0 12px!important;font-size:10px!important;letter-spacing:.16em!important;white-space:nowrap}
+[data-page="Product"] #armor>div>div:nth-child(2)>span:last-child{grid-column:1/-1;margin-top:10px!important;font-size:9px!important;letter-spacing:.2em!important}
+}
 
 /* CONV-MOBILE v1 end */
 .tsp-fx{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:9990}.tsp-bagn{display:inline-block;transform-origin:50% 60%}
