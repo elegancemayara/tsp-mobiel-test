@@ -1004,6 +1004,26 @@ footer:has(.tsp-ft){padding-top:42px!important}
 [data-page="Product"] #loep .tsp-loupe{transform:translate(-50%,-50%)!important;will-change:left,top,background-position}
 [data-page="Product"] #loep .tsp-lz:not(.tsp-lzv) .tsp-loupe{opacity:0!important}
 }
+/* 18 dec 22:06 Story #zesde: THE SIXTH PIECE rechts naast foto, vers omhoog */
+@media (max-width:760px){
+[data-page="Story"] #zesde{padding-top:112px!important;padding-bottom:250px!important}
+[data-page="Story"] #zesde .tsp-reveal>span:first-child{align-self:flex-end;text-align:right;margin-bottom:84px}
+[data-page="Story"] #zesde .tsp-reveal>span:first-child::after{content:" PIECE"}
+}
+/* 18 dec 22:07 Story #stoel: WAS MISSING op 1 regel, tekst omhoog in het zwart */
+@media (max-width:760px){
+[data-page="Story"] #stoel>.tsp-rise{padding-top:5svh!important}
+[data-page="Story"] #stoel h1{font-size:min(31px,7.4vw)!important;letter-spacing:.12em!important;line-height:1.12!important;max-width:calc(min(31px,7.4vw) * 9.7);margin-left:auto!important;margin-right:auto!important}
+[data-page="Story"] #zesde{padding-bottom:290px!important}
+}
+/* 18 dec 22:09 Story #manifest compact: alles omhoog, vier regels als nette lijst */
+@media (max-width:760px){
+[data-page="Story"] #manifest{min-height:0!important;justify-content:flex-start!important;padding-top:44px!important;gap:28px!important}
+[data-page="Story"] #manifest>div:first-child{gap:14px!important}
+[data-page="Story"] #manifest>div:last-child{display:flex!important;flex-direction:column!important;gap:0!important;padding-bottom:44px!important;font-size:11px!important;letter-spacing:.22em!important;border-bottom:0!important}
+[data-page="Story"] #manifest>div:last-child>span{padding:13px 0;border-top:1px solid #2A2D30;white-space:nowrap!important}
+[data-page="Story"] #manifest>div:last-child>span:last-child{border-bottom:1px solid #2A2D30}
+}
 
 /* CONV-MOBILE v1 end */
 .tsp-fx{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:9990}.tsp-bagn{display:inline-block;transform-origin:50% 60%}
