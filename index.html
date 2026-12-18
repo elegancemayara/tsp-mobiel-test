@@ -1337,7 +1337,7 @@ class Component extends DCLogic {
   wake() {
     clearTimeout(this._idle);
     if (this.still) this.still.classList.remove('on');
-    this._idle = setTimeout(() => { if (!this.still) return; this.still.setAttribute('data-v', String(this._vi++ % 3)); this.still.classList.add('on'); }, window.innerWidth <= 760 ? 12000 : 5000);
+    this._idle = setTimeout(() => { if (!this.still) return; this.still.setAttribute('data-v', String(this._vi++ % 3)); this.still.classList.add('on'); }, window.innerWidth <= 760 ? 12000 : 10000);
   }
   tick() {
     const ih = window.innerHeight || 800, big = ih > 1600;
