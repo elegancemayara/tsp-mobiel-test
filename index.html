@@ -689,6 +689,16 @@ footer:has(.tsp-ft){padding-top:42px!important}
 .tsp-reveal.tsp-atbrv{transform:none!important;animation:none!important;opacity:1!important}
 .tsp-nc.tsp-atbon>:is(.tsp-rgc,.tsp-na,.tsp-nd){z-index:9995!important}
 .tsp-nc.tsp-atbon>.tsp-nd{position:absolute}
+/* 18 dec 19:42 poort- en NO DATE YET-formulier exact dezelfde verhouding (≤760) */
+@media (max-width:760px){
+:is(.tsp-gform,#credits) form.tsp-gform-x,:is(.tsp-gform,#credits) form{align-items:stretch!important}
+:is(.tsp-gform,#credits) form input[type=email]{padding:16px 14px!important;font-size:14px!important;line-height:normal!important;height:auto!important}
+:is(.tsp-gform,#credits) form button.tsp-fb{flex:0 0 38%!important;width:38%!important;min-width:max-content!important;max-width:none!important;padding:16px 10px!important;letter-spacing:.2em!important;text-align:center}
+}
+@media (max-width:760px){
+[data-page="Home"] #poort .tsp-gform form>input[type=email]{flex:1 1 auto!important;padding:16px 14px!important;font-size:14px!important}
+[data-page="Home"] #poort .tsp-gform form>button.tsp-fb{flex:0 0 38%!important;width:38%!important;min-width:max-content!important;padding:16px 10px!important;letter-spacing:.2em!important}
+}
 
 /* CONV-MOBILE v1 end */
 .tsp-fx{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:9990}.tsp-bagn{display:inline-block;transform-origin:50% 60%}
