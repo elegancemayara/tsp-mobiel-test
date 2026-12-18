@@ -1144,7 +1144,7 @@ footer .tsp-ft>div.tsp-fo>a:last-child{padding-bottom:20px}
 [data-page="Chapter"] #dag{height:calc(100svh - 144px)!important;min-height:460px!important}
 [data-page="Chapter"] #dag>img.tsp-parallax{top:auto!important;bottom:0!important;height:max(520px,calc(100svh - 80px))!important}
 [data-page="Chapter"] #volgende>div:nth-child(2){aspect-ratio:4/3!important}
-[data-page="Chapter"] #volgende>div:nth-child(2)>img{object-position:40% 50%!important}
+[data-page="Chapter"] #volgende>div:nth-child(2)>img{object-position:82% 50%!important}
 }
 /* 18 dec 23:35 PDP-foto vierkant van rand tot rand, FIT kort onder elkaar links (≤760); desktop: korte tekst verborgen */
 .tsp-fitl .tsp-fitS{display:none}
@@ -1157,22 +1157,23 @@ footer .tsp-ft>div.tsp-fo>a:last-child{padding-bottom:20px}
 @media (max-width:760px){
 [data-page="Product"] #top>div:has(>h1){margin-top:-8px!important;padding-top:2px!important;row-gap:16px!important}
 }
-/* 18 dec 23:36 Boek mobiel: binnenpagina's = opengeslagen boek, reep van de andere pagina + schaduw in de vouw; kaft houdt zwarte rug (Mayara) */
+/* 18 dec 23:47 Boek mobiel: echt open boek (spread), rechterpagina heel + stuk linkerpagina zichtbaar, vouw ertussen; kaft = gesloten boek met zwarte rug (Mayara 23:45) */
 @media (max-width:760px){
+[data-page="Story"] #boek .tsp-bkrow{--pk:34px;column-gap:6px!important;padding-left:0!important;padding-right:0!important}
+[data-page="Story"] #boek .tsp-bkrow>div:not(.tsp-bkb) button{width:32px!important;height:32px!important}
 [data-page="Story"] #boek .tsp-bkb{position:relative}
-[data-page="Story"] #boek .tsp-bkb.tsp-bkR:not(.tsp-bkCv){border-left:14px solid #d9d4c8!important;border-image:linear-gradient(90deg,#cfc9bb 0%,#e6e1d6 45%,#d8d2c4 75%,#8f897c 100%) 1!important}
-[data-page="Story"] #boek .tsp-bkb.tsp-bkL{border-left:0!important;border-right:14px solid #d9d4c8!important;border-image:linear-gradient(270deg,#cfc9bb 0%,#e6e1d6 45%,#d8d2c4 75%,#8f897c 100%) 1!important;
-box-shadow:-1px -1px 0 #e9e6dd,-2px -2px 0 #bdb8ab,-3px -3px 0 #e9e6dd,-4px -4px 0 #bdb8ab,-5px -5px 0 #e4e0d6,-6px -6px 0 #b3aea0,-7px -7px 0 #15181a,-14px 16px 26px rgba(0,0,0,.5)!important}
-[data-page="Story"] #boek .tsp-bkb.tsp-bkR:not(.tsp-bkCv)::after,[data-page="Story"] #boek .tsp-bkb.tsp-bkL::after{content:"";position:absolute;top:0;bottom:0;width:26px;pointer-events:none;z-index:3}
-[data-page="Story"] #boek .tsp-bkb.tsp-bkR:not(.tsp-bkCv)::after{left:0;background:linear-gradient(90deg,rgba(40,34,24,.38),rgba(40,34,24,.12) 45%,rgba(40,34,24,0))}
-[data-page="Story"] #boek .tsp-bkb.tsp-bkL::after{right:0;background:linear-gradient(270deg,rgba(40,34,24,.38),rgba(40,34,24,.12) 45%,rgba(40,34,24,0))}
-[data-page="Story"] #boek .tsp-bkrow:has(>.tsp-bkb.tsp-bkL)>div:not(.tsp-bkb):first-child{margin-right:7px}
-[data-page="Story"] #boek .tsp-bkrow:has(>.tsp-bkb.tsp-bkL)>div:not(.tsp-bkb):last-child{margin-left:0}
+[data-page="Story"] #boek .tsp-bkb:not(.tsp-bkCv){border-left:0!important;width:calc(var(--bw) + var(--pk))!important;flex:0 0 calc(var(--bw) + var(--pk))!important}
+[data-page="Story"] #boek .tsp-bkb.tsp-bkR:not(.tsp-bkCv)>div{transform:translateX(calc(var(--pk) - var(--bw)))!important}
+[data-page="Story"] #boek .tsp-bkb.tsp-bkL>div{transform:translateX(0)!important}
+[data-page="Story"] #boek .tsp-bkb:not(.tsp-bkCv)::after{content:"";position:absolute;top:0;bottom:0;width:44px;pointer-events:none;z-index:3;background:linear-gradient(90deg,rgba(40,34,24,0),rgba(40,34,24,.10) 30%,rgba(30,25,18,.42) 50%,rgba(40,34,24,.10) 70%,rgba(40,34,24,0))}
+[data-page="Story"] #boek .tsp-bkb.tsp-bkR:not(.tsp-bkCv)::after{left:calc(var(--pk) - 22px)}
+[data-page="Story"] #boek .tsp-bkb.tsp-bkL::after{left:calc(var(--bw) - 22px)}
+[data-page="Story"] #boek .tsp-bkb.tsp-bkR:not(.tsp-bkCv){box-shadow:-1px -1px 0 #e9e6dd,-2px -2px 0 #bdb8ab,-3px -3px 0 #e9e6dd,1px -1px 0 #e9e6dd,2px -2px 0 #bdb8ab,3px -3px 0 #e9e6dd,4px -4px 0 #bdb8ab,5px -5px 0 #e4e0d6,6px -6px 0 #b3aea0,7px -7px 0 #15181a,14px 16px 26px rgba(0,0,0,.5)!important}
 }
 /* 18 dec 23:38 Story #boek ≤760 = één volle pagina, boek in het midden (Mayara: focus op het boek) */
 @media (max-width:760px){
 [data-page="Story"] #boek{min-height:calc(100svh - 58px)!important;justify-content:center!important;row-gap:30px!important;box-sizing:border-box}
-[data-page="Story"] #boek .tsp-bkrow{--bw:min(calc(100vw - 120px),calc((100svh - 250px)/1.38))!important}
+[data-page="Story"] #boek .tsp-bkrow{--bw:min(calc(100vw - 126px),calc((100svh - 250px)/1.38))!important}
 }
 /* 18 dec 23:41 PDP ≤760: mini-marges kleiner zodat kleurknoppen heel in beeld (Mayara) */
 @media (max-width:760px){
@@ -1190,6 +1191,13 @@ box-shadow:-1px -1px 0 #e9e6dd,-2px -2px 0 #bdb8ab,-3px -3px 0 #e9e6dd,-4px -4px
 [data-page="Home"] #poort{height:calc(84.45vw + 204px)!important}
 [data-page="Home"] #poort .tsp-art{width:150vw!important;height:84.45vw!important;top:64px!important;transform:translateX(-17%)!important}
 [data-page="Home"] #poort>div[style*="inset: 0"]{background:linear-gradient(180deg,#05070A 0,#05070A 64px,rgba(5,7,10,.45) 96px,rgba(5,7,10,0) 150px,rgba(5,7,10,0) calc(84.45vw - 10px),#05070A calc(84.45vw + 64px))!important}
+}
+/* 18 dec 23:48 lade CLOSE ≤760 = kruisje in dezelfde stijl als het menu-kruisje (Mayara) */
+@media (max-width:760px){
+.tsp-rbx{position:relative!important;width:32px!important;height:32px!important;padding:0!important;border:0!important;font-size:0!important;letter-spacing:0!important;color:transparent!important;flex:0 0 32px;margin:-8px -6px -8px 0!important}
+.tsp-rbx::before,.tsp-rbx::after{content:"";position:absolute;left:5px;top:15px;width:22px;height:2px;background:#F2F2F0}
+.tsp-rbx::before{transform:rotate(45deg)}
+.tsp-rbx::after{transform:rotate(-45deg)}
 }
 
 /* CONV-MOBILE v1 end */
@@ -1308,7 +1316,7 @@ box-shadow:-1px -1px 0 #e9e6dd,-2px -2px 0 #bdb8ab,-3px -3px 0 #e9e6dd,-4px -4px
 </header>
 <div class="{{drwCls}}"><div style="{{drawerStyle}}"><div style="overflow: hidden"><div class="tsp-drwi" style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between; padding: 36px 8% 36px; background: #3A3F35; color: #F2F2F0">
 <div style="display: flex; flex-direction: column; gap: 14px; flex: 1 1 auto; min-width: 0"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.3em; color: #D3D3CC">THIS MONTH · CHAPTER I · 41 DAYS</span><p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(20px, 2.2vw, 30px); line-height: 1.2">After fasting forty days and forty nights, He was hungry.</p><span style="align-self: flex-start; font-size: 10px; font-weight: 600; letter-spacing: 0.26em; border-bottom: 1px solid #D2672E; padding-bottom: 4px">MATTHEW 4:2</span></div>
-<button type="button" onClick="{{ribbonToggle}}" style="background: none; border: 0; border-bottom: 1px solid #A9A89F; padding: 6px 0; color: #D3D3CC; font-family: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0.26em; cursor: pointer">CLOSE</button>
+<button type="button" class="tsp-rbx" aria-label="Close" onClick="{{ribbonToggle}}" style="background: none; border: 0; border-bottom: 1px solid #A9A89F; padding: 6px 0; color: #D3D3CC; font-family: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0.26em; cursor: pointer">CLOSE</button>
 </div></div></div></div></div>
 <div data-page="Home" data-on="{{onHome}}" style="{{pvHome}}">
 <section id="top" data-rail="1" class="tsp-hero" style="position: relative; height: 900px; overflow: hidden; background: #080B0D; color: #F2F2F0; container-type: inline-size">
@@ -1518,7 +1526,7 @@ box-shadow:-1px -1px 0 #e9e6dd,-2px -2px 0 #bdb8ab,-3px -3px 0 #e9e6dd,-4px -4px
 <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.26em; color: #A9A89F">{{countMsg}}</span>
 </div>
 <div style="flex: 2 1 380px; min-height: 460px; position: relative; overflow: hidden">
-<img loading="lazy" decoding="async" srcset="c/29f0e2329976fb353cfd226d31479686 1200w, c/ca4e1258620cea10c50df8fdf2b705a6 2560w" sizes="100vw" class="tsp-parallax" src="c/ca4e1258620cea10c50df8fdf2b705a6" alt="A figure in black sits on a concrete ledge, looking out over the hills at sunset" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; object-position: 32% 50%">
+<img loading="lazy" decoding="async" srcset="c/6e4925e53c29cbe090839779a20e80e0 1080w, c/14145f927c06de7f15b246cd8f120d6a 1672w" sizes="100vw" class="tsp-parallax" src="c/14145f927c06de7f15b246cd8f120d6a" alt="A figure in black walks out of a concrete passage toward the light" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; object-position: 96% 50%">
 <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,11,13,.1), rgba(8,11,13,.75))"></div>
 <div class="tsp-reveal" style="position: absolute; left: 10%; right: 10%; bottom: 56px; display: flex; flex-direction: column; gap: 14px">
 <p style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1.25">For we walk by faith, not by sight.</p>
