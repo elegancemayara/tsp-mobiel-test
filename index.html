@@ -679,6 +679,12 @@ footer:has(.tsp-ft){padding-top:42px!important}
 [data-page="Home"] #dag:not(.bn) .lit{opacity:calc(.35 + .65 * var(--dl,1))}
 }
 @media (max-width:760px){footer>div:last-child:has(>span){justify-content:center!important;text-align:center}}
+/* 18 dec 17:08 poort: BE COUNTED rechts in het e-mailvak, zelfde stijl als NO DATE YET-formulier (≤760) */
+@media (max-width:760px){
+.tsp-gform form{flex-wrap:nowrap!important;max-width:none!important}
+.tsp-gform form input{flex:1 1 auto!important;min-width:0;padding:16px 14px!important;background:transparent!important;border:1px solid #6B6B64!important}
+.tsp-gform form button{flex:0 0 auto;white-space:nowrap;padding:16px 16px!important;letter-spacing:.2em!important}
+}
 
 /* CONV-MOBILE v1 end */
 .tsp-fx{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:9990}.tsp-bagn{display:inline-block;transform-origin:50% 60%}
