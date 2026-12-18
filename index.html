@@ -1185,6 +1185,12 @@ box-shadow:-1px -1px 0 #e9e6dd,-2px -2px 0 #bdb8ab,-3px -3px 0 #e9e6dd,-4px -4px
 @media (max-width:760px){
 .tsp-drwi>div:first-child>p{white-space:nowrap!important;width:max-content!important;max-width:none!important;font-size:4.3vw!important;margin-bottom:6px!important;overflow:visible}
 }
+/* 18 dec 23:44 Home poort ≤760: foto uitgezoomd zodat de zon in beeld is (Mayara) */
+@media (max-width:760px){
+[data-page="Home"] #poort{height:calc(84.45vw + 204px)!important}
+[data-page="Home"] #poort .tsp-art{width:150vw!important;height:84.45vw!important;top:64px!important;transform:translateX(-17%)!important}
+[data-page="Home"] #poort>div[style*="inset: 0"]{background:linear-gradient(180deg,#05070A 0,#05070A 64px,rgba(5,7,10,.45) 96px,rgba(5,7,10,0) 150px,rgba(5,7,10,0) calc(84.45vw - 10px),#05070A calc(84.45vw + 64px))!important}
+}
 
 /* CONV-MOBILE v1 end */
 .tsp-fx{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:9990}.tsp-bagn{display:inline-block;transform-origin:50% 60%}
