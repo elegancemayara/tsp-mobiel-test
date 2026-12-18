@@ -1108,21 +1108,6 @@ box-shadow:1px -1px 0 #e9e6dd,2px -2px 0 #bdb8ab,3px -3px 0 #e9e6dd,4px -4px 0 #
 [data-page="Home"] #dag .cnt p{font-size:15px!important}
 [data-page="Home"] #dag .cnt>div:last-child>span{font-size:10px!important;letter-spacing:.2em!important;white-space:nowrap}
 }
-/* Home poort ≤760: vast (sticky) en van donker naar licht scrollen; kop + 12 onder de foto in het donker (Mayara 23:15) */
-@media (max-width:760px){
-[data-page="Home"] .tsp-pin:has(>#poort){height:calc(var(--tsp-vh,614px) * 2.4)!important;position:relative}
-[data-page="Home"] .tsp-pin>#poort{position:sticky!important;top:58px!important;--ph:calc(var(--tsp-vh,614px) - 250px);height:var(--tsp-vh,614px)!important}
-[data-page="Home"] #poort .tsp-art{height:var(--ph)!important;width:calc(var(--ph) * 1.776)!important;transform:translateX(-22%)!important}
-[data-page="Home"] #poort>div[style*="inset: 0"]{background:linear-gradient(180deg,rgba(5,7,10,.6) 0%,rgba(5,7,10,0) 34%,rgba(5,7,10,0) calc(var(--ph) - 90px),#05070A var(--ph))!important}
-[data-page="Home"] #poort>div[style*="bottom: 72px"]{top:calc(var(--ph) - 30px)!important;bottom:auto!important}
-[data-page="Home"] #poort>div[style*="bottom: 72px"]>div{gap:10px!important}
-[data-page="Home"] #poort>div[style*="bottom: 72px"]>div>div{justify-content:flex-start!important}
-[data-page="Home"] #poort>div[style*="bottom: 72px"]>div>div>span:first-child{font-size:40px!important}
-}
-@media (max-width:760px){
-[data-page="Home"] #poort>div[style*="top: 80px"]{flex-direction:column!important;flex-wrap:nowrap!important;gap:8px!important}
-[data-page="Home"] #poort>div[style*="bottom: 72px"]{top:calc(var(--ph) - 6px)!important}
-}
 /* Footer ≤760: uitklaplijst SHOP / THE BRAND / SERVICE / LEGAL (Mayara 23:17) */
 @media (max-width:760px){
 footer .tsp-ft{grid-template-columns:1fr!important;gap:0!important;line-height:1.6!important}
