@@ -622,6 +622,13 @@ div:has(>.tsp-an1) .tsp-cd{color:#080B0D!important}
 [data-page="Home"] #stukken>div:first-child [role="radiogroup"]{transition:opacity .3s ease}
 [data-page="Home"] #stukken>div:first-child [role="radiogroup"].tsp-rgh{opacity:0;pointer-events:none}
 }
+/* 18 dec 16:26 Dag 41 mobiel: foto altijd belicht, vinger onthult alleen het vers */
+@media (max-width:760px){
+[data-page="Home"] #dag:not(.bn) .base img{filter:brightness(1.05) saturate(.8) sepia(.14)!important}
+}
+@media (max-width:760px){
+[data-page="Home"] #dag:not(.bn) .stg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(3,4,5,.94) 0,rgba(3,4,5,.88) 30%,rgba(3,4,5,.35) 44%,rgba(3,4,5,0) 54%)}
+}
 
 /* CONV-MOBILE v1 end */
 .tsp-fx{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:9990}.tsp-bagn{display:inline-block;transform-origin:50% 60%}
