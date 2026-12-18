@@ -571,6 +571,12 @@ header.tsp-hd[data-mnu="1"] .tsp-mpanel nav a:nth-child(3){transition-delay:.12s
 [data-page="Home"] #stukken>div:first-child [role="radiogroup"]{position:sticky;top:calc(var(--tsp-mhd,72px) - 26px);z-index:6;margin:0 -4.5% -8px!important;width:auto!important;padding:0 4.5% 12px!important;background:#1C1C1E;box-shadow:0 10px 16px -12px rgba(0,0,0,.6)}
 [data-page="Home"] #stukken>div:first-child [role="radiogroup"]>span{height:26px;display:flex;align-items:center}
 }
+@media (max-width:760px){
+/* every drop: compact zoals het tekstblok van de wildernis */
+[data-page="Home"] section[aria-label="Every drop carries a chapter"]{padding:28px 6% 32px!important;gap:12px!important}
+[data-page="Home"] section[aria-label="Every drop carries a chapter"] h2{font-size:32px!important;line-height:1!important}
+[data-page="Home"] section[aria-label="Every drop carries a chapter"] p{font-size:15px!important;line-height:1.6!important}
+}
 
 /* CONV-MOBILE v1 end */
 .tsp-fx{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:9990}.tsp-bagn{display:inline-block;transform-origin:50% 60%}
