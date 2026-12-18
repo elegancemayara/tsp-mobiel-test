@@ -715,8 +715,8 @@ footer:has(.tsp-ft){padding-top:42px!important}
 }
 /* 18 dec 20:00 Chapter mobiel: dijmerk-licht, kleur-tekst, lijst en NO DATE YET compacter; trapfoto uitgezoomd (≤760) */
 @media (max-width:760px){
-[data-page="Chapter"] #kleur>figure{min-height:0!important;height:min(400px,62svh)!important;flex:0 0 auto!important}
-[data-page="Chapter"] #kleur>div{padding:48px 7% 52px!important}
+[data-page="Chapter"] #kleur>figure{min-height:0!important;height:min(340px,50svh)!important;flex:0 0 100%!important;width:100%!important}
+[data-page="Chapter"] #kleur>div{padding:36px 7% 40px!important;gap:16px!important;flex:0 0 100%!important}
 [data-page="Chapter"] #lijst{padding:36px 6% 40px!important;gap:28px!important}
 [data-page="Chapter"] #lijst>div:first-child{gap:0}
 [data-page="Chapter"] #lijst h2{font-size:32px!important}
@@ -737,6 +737,86 @@ footer:has(.tsp-ft){padding-top:42px!important}
 [data-page="Chapter"] #volgende>div:nth-child(2)>.tsp-reveal{left:20px!important;right:20px!important;bottom:14px!important;top:auto!important;width:auto!important;max-width:none!important;transform:none!important}
 [data-page="Chapter"] #volgende>div:nth-child(2)>.tsp-reveal p{font-size:22px!important;line-height:1.15!important;margin:0 0 6px!important}
 [data-page="Chapter"] #volgende>div:nth-child(2)>.tsp-reveal span{font-size:9px!important}
+}
+/* 18 dec 20:06 PDP mobiel: zoveel mogelijk boven de vouw (≤760) */
+@media (max-width:760px){
+[data-page="Product"] #top .tsp-pstrip>div:first-child{display:none!important}
+[data-page="Product"] #top .tsp-pstrip{padding-bottom:0!important;margin-top:-12px!important;margin-bottom:-8px!important}
+[data-page="Product"] #top .tsp-pstrip nav.ps{height:34px!important}
+[data-page="Product"] #top>div:nth-child(3){padding-top:0!important}
+[data-page="Product"] #top h1{font-size:min(28px,6.8vw)!important;line-height:1.05!important;white-space:nowrap!important}
+[data-page="Product"] #top h1 br{display:none}
+[data-page="Product"] #top h1 br+.sc-interp{margin-left:.28em}
+[data-page="Product"] #top>div:nth-child(3){gap:12px!important}
+[data-page="Product"] section#top.tsp-pdp,[data-page="Product"] section#top{row-gap:10px!important;gap:10px!important}
+[data-page="Product"] #top h1+div{padding-bottom:0!important}
+[data-page="Product"] #top .tsp-set{flex-direction:column!important;align-items:stretch!important;gap:8px!important;padding:12px 14px!important}
+[data-page="Product"] #top .tsp-set>.l{flex-direction:row!important;align-items:baseline!important;gap:12px!important;width:100%!important;flex-wrap:nowrap!important}
+[data-page="Product"] #top .tsp-set>.l>.d{white-space:nowrap}
+[data-page="Product"] #top .tsp-set>.r{width:100%!important;justify-content:flex-end!important;margin-left:0!important}
+}
+/* 18 dec 20:07 Chapter #top: kleurnaam rechts naast CHAPTER I · MATTHEW 4:2 weg (≤760, Mayara: dubbel met selector) */
+@media (max-width:760px){[data-page="Chapter"] #top>div:first-child>div:first-child>span:last-child{display:none!important}}
+/* 18 dec 20:09 Chapter 41 DAYS-sectie: tekstblok + full-body samen op één scherm; meekleurende kleur naast de foto (≤760) */
+@media (max-width:760px){
+[data-page="Chapter"] #top>div:first-child{padding:22px 6% 18px!important;gap:16px!important}
+[data-page="Chapter"] #top>div:first-child h1{font-size:min(15vw,60px)!important;line-height:1!important;white-space:nowrap!important;margin:0!important}
+[data-page="Chapter"] #top>div:first-child h1 br{display:none!important}
+[data-page="Chapter"] #top>div:first-child>div:nth-child(2){gap:12px!important}
+[data-page="Chapter"] #top>div:first-child p{font-size:14px!important;line-height:1.55!important;margin:0!important}
+[data-page="Chapter"] #top>.tsp-fitbox{height:max(340px,calc(100svh - 58px - 270px))!important;background:transparent!important}
+[data-page="Chapter"] #top>.tsp-fitbox>img:not(.tsp-fit){object-fit:cover!important;transform:scale(1.5)!important;filter:blur(18px)!important}
+}
+/* 18 dec 20:12 Chapter lijst (Mayara): NOBODY WEARS FIVE. op 1 regel, alinea 2 regels, alle "OF ..." eronder (≤760) */
+.tsp-mbr{display:none}
+@media (max-width:760px){
+[data-page="Chapter"] #lijst h2{white-space:nowrap!important;font-size:min(8.2vw,34px)!important;line-height:1!important}
+[data-page="Chapter"] #lijst h2 br{display:none}
+[data-page="Chapter"] #lijst .tsp-mbr{display:inline}
+[data-page="Chapter"] #lijst>div:first-child p{max-width:250px!important;font-size:14px!important}
+[data-page="Chapter"] #lijst ul li{flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:4px!important}
+}
+@media (max-width:760px){[data-page="Chapter"] #volgende>div:first-child>span:last-child{white-space:nowrap!important;font-size:10px!important;letter-spacing:.2em!important}}
+/* 18 dec 20:14 Chapter #nummers: kop + eerste stuk samen op één scherm (≤760) */
+@media (max-width:760px){
+[data-page="Chapter"] #nummers{padding-top:24px!important;gap:20px!important}
+[data-page="Chapter"] #nummers>div:first-child{gap:14px!important}
+[data-page="Chapter"] #nummers>div:first-child>div:last-child{flex-direction:row!important;align-items:baseline!important;justify-content:space-between!important;gap:12px!important}
+[data-page="Chapter"] #nummers .tsp-stg>.tsp-reveal:first-child .tsp-nc{height:300px!important;aspect-ratio:auto!important}
+[data-page="Chapter"] #nummers .tsp-stg>.tsp-reveal:first-child .tsp-nc>a{aspect-ratio:auto!important;height:100%!important}
+[data-page="Chapter"] #nummers>div:first-child>div:last-child>*{font-size:10px!important;letter-spacing:.2em!important;white-space:nowrap}
+[data-page="Chapter"] #nummers .tsp-stg>.tsp-reveal{gap:10px!important}
+}
+@media (max-width:760px){[data-page="Product"] #top>div:nth-child(3)>div:has(>div>button)>span:first-child{display:none!important}}
+/* 18 dec 20:20 PDP Pull the tape op één scherm (≤760) */
+@media (max-width:760px){
+[data-page="Product"] #maat{padding-top:20px!important;padding-bottom:24px!important;gap:14px!important;row-gap:14px!important;min-height:0!important}
+[data-page="Product"] #maat>div:first-child{height:180px!important;width:100%!important;display:flex!important;justify-content:center!important;flex:0 0 auto!important}
+[data-page="Product"] #maat>div:first-child>svg{height:100%!important;width:auto!important}
+[data-page="Product"] #maat>div:nth-child(2){gap:12px!important}
+[data-page="Product"] #maat h2{font-size:28px!important;line-height:1!important}
+[data-page="Product"] #maat>div:nth-child(2)>p{font-size:14px!important;line-height:1.5!important}
+}
+/* 18 dec 20:24 PDP The Pieces = horizontale slider met streepjes (≤760) */
+.tsp-pdots{display:none}
+@media (max-width:760px){
+[data-page="Product"] #pieces{padding-top:24px!important;padding-bottom:24px!important;gap:12px!important}
+[data-page="Product"] #pieces>div:nth-child(2){display:flex!important;flex-wrap:nowrap!important;gap:0!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory;scrollbar-width:none;padding:14px 0 6px!important;-webkit-overflow-scrolling:touch}
+[data-page="Product"] #pieces>div:nth-child(2)::-webkit-scrollbar{display:none}
+[data-page="Product"] #pieces>div:nth-child(2)>a{flex:0 0 100%!important;width:100%!important;scroll-snap-align:start;scroll-snap-stop:always;padding:0 40px!important;box-sizing:border-box!important;margin:0!important}
+[data-page="Product"] #pieces>.tsp-pdots{display:flex;justify-content:center;gap:8px;padding:4px 0 0}
+[data-page="Product"] #pieces>.tsp-pdots button{width:22px;height:14px;padding:0;border:0;background:transparent;cursor:pointer;position:relative}
+[data-page="Product"] #pieces>.tsp-pdots button::after{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:#080B0D;opacity:.22;transition:opacity .25s}
+[data-page="Product"] #pieces>.tsp-pdots button.on::after{opacity:1}
+}
+@media (max-width:760px){[data-page="Product"] #pieces h2{font-size:32px!important}[data-page="Product"] #pieces>div:first-child{gap:8px!important}}
+/* 18 dec 20:28 PDP Six details: foto boven + lijst eronder op één scherm (≤760) */
+@media (max-width:760px){
+[data-page="Product"] #anatomie{padding-top:18px!important;padding-bottom:18px!important;gap:14px!important;row-gap:14px!important;min-height:0!important}
+[data-page="Product"] #anatomie>div:first-child{height:205px!important;width:auto!important;margin:0 auto!important;flex:0 0 auto!important}
+[data-page="Product"] #anatomie>div:nth-child(2){gap:10px!important}
+[data-page="Product"] #anatomie h2{font-size:22px!important;line-height:1.05!important}
+[data-page="Product"] #anatomie>div:nth-child(2)>div button{padding-top:7px!important;padding-bottom:7px!important}
 }
 
 /* CONV-MOBILE v1 end */
@@ -992,7 +1072,7 @@ footer:has(.tsp-ft){padding-top:42px!important}
 <div style="flex: 1 1 520px; min-height: 840px; padding: 80px 6% 56px; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box">
 <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; letter-spacing: 0.3em; opacity: .7"><span>CHAPTER I · MATTHEW 4:2</span><span>{{colorName}}</span></div>
 <div style="display: flex; flex-direction: column; gap: 28px">
-<h1 class="tsp-rise" style="margin: 0; font-size: clamp(72px, 10vw, 168px); font-weight: 600; letter-spacing: 0.02em; line-height: .9">41<br>DAYS</h1>
+<h1 class="tsp-rise" style="margin: 0; font-size: clamp(72px, 10vw, 168px); font-weight: 600; letter-spacing: 0.02em; line-height: .9">41 <br>DAYS</h1>
 <p class="tsp-rise tsp-d1" style="margin: 0; max-width: 460px; font-size: 18px; line-height: 1.6">Five pieces, one color from cap to pants. No print that shouts. What matters is on the inside.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 14px"><span style="font-size: 10px; font-weight: 600; letter-spacing: 0.3em; opacity: .7">CHOOSE YOUR COLOR</span>
@@ -1040,7 +1120,7 @@ footer:has(.tsp-ft){padding-top:42px!important}
 <section id="lijst" data-rail="1" aria-label="The list" style="padding: 72px 6%; background: #080B0D; color: #F2F2F0; display: flex; flex-wrap: wrap; gap: 64px">
 <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 18px">
 <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.3em; color: #A9A89F">THE LIST</span>
-<h2 style="margin: 0; font-size: clamp(40px, 4.6vw, 72px); font-weight: 600; line-height: .92">NOBODY<br>WEARS<br>FIVE.</h2>
+<h2 style="margin: 0; font-size: clamp(40px, 4.6vw, 72px); font-weight: 600; line-height: .92">NOBODY <br>WEARS <br>FIVE.</h2>
 <p style="margin: 0; max-width: 320px; font-size: 15px; line-height: 1.75; color: #A9A89F">Five pieces protect. One you take up. Cross them off and see what is left.</p>
 <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.26em">EPHESIANS 6:14-17</span>
 </div>
@@ -1480,7 +1560,7 @@ class Component extends DCLogic {
     this._lx = .46; this._ly = .3; this._gx = .46; this._gy = .3; this._flu = -1e9;
     this._w = { x: -500, y: -500, r: 0, tx: -500, ty: -500, tr: 0 }; this._wl2 = 0;
     this._wl = 0; const wl = (t) => { this._raf = requestAnimationFrame(wl); if (this.root && this.state.mnu && window.innerWidth <= 1023) { const hd0 = this.root.querySelector('header.tsp-hd'); if (hd0) { const mb = Math.round(hd0.getBoundingClientRect().bottom) + 'px'; if (this._mhb !== mb) { this._mhb = mb; this.root.style.setProperty('--mhb', mb); } } } if (this.root && !this._drwL) { this._drwL = 1; this.root.addEventListener('click', (e) => { if (window.innerWidth <= 760 && this.state.ribbon && e.target.closest && e.target.closest('.tsp-drw.on') && !e.target.closest('button')) this.setState({ ribbon: false }); }); } if (this.state.ribbon && window.innerWidth <= 760) { if (this._rbY == null) this._rbY = window.scrollY; else if (Math.abs(window.scrollY - this._rbY) > 60) { this._rbY = null; this.setState({ ribbon: false }); } } else this._rbY = null;
-      if (this.root) { const dg = this.root.querySelector('#dag.tsp-fl'); const dd = dg && dg.querySelector('.tsp-day'); if (dd) { const setQ = (q) => { const n = Math.round(q * 41); if (dd._n !== n) { dd._n = n; dd.style.setProperty('--d', String(n)); dd.setAttribute('aria-label', String(n)); } const l = (Math.round(q * 1000) / 1000).toString(); if (dg._l !== l) { dg._l = l; dg.style.setProperty('--dl', l); } }; if (window.innerWidth <= 760) { const r = dg.getBoundingClientRect(); const ih = window.innerHeight; if (dd._n === undefined) setQ(0); if (!dg._t0 && r.width > 0 && r.top < ih * 0.6 && r.bottom > ih * 0.3) { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { dg._t0 = 1; setQ(1); } else { const t0 = dg._t0 = performance.now(); const run = () => { const q = Math.min(1, (performance.now() - t0) / 4100); setQ(q); if (q < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); } } } else if (dd._n !== undefined && !dg._t0) { dd._n = undefined; dd.style.removeProperty('--d'); dd.setAttribute('aria-label', '41'); dg._l = undefined; dg.style.removeProperty('--dl'); } } } if (this.root) { if (!this._rgcL) { this._rgcL = 1; this.root.addEventListener('click', (e) => { const cb = e.target.closest && e.target.closest('.tsp-rgc button'); if (!cb) return; e.preventDefault(); e.stopPropagation(); const sec = cb.closest('#stukken, #nummers'); const o = sec && sec.querySelectorAll('[role="radiogroup"] button')[+cb.getAttribute('data-ci')]; if (o) o.click(); }, true); } ['#stukken', '#nummers'].forEach((sid) => { const sec = this.root.querySelector(sid); const rg = sec && sec.querySelector('[role="radiogroup"]'); if (!rg || window.innerWidth > 760) return; let h = ''; rg.querySelectorAll('button').forEach((o, i) => { h += o.outerHTML.replace('<button', '<button data-ci="' + i + '" tabindex="-1"').replace(/ role="radio"/, ''); }); sec.querySelectorAll('.tsp-nc').forEach((nc, ni) => { let d = nc.querySelector(':scope > .tsp-rgc'); if (ni === 0) { if (d) d.remove(); return; } if (!d) { d = document.createElement('div'); d.className = 'tsp-rgc'; d.setAttribute('aria-hidden', 'true'); nc.appendChild(d); } if (d._h !== h) { d._h = h; d.innerHTML = h; } }); }); }
+      if (this.root) { const dg = this.root.querySelector('#dag.tsp-fl'); const dd = dg && dg.querySelector('.tsp-day'); if (dd) { const setQ = (q) => { const n = Math.round(q * 41); if (dd._n !== n) { dd._n = n; dd.style.setProperty('--d', String(n)); dd.setAttribute('aria-label', String(n)); } const l = (Math.round(q * 1000) / 1000).toString(); if (dg._l !== l) { dg._l = l; dg.style.setProperty('--dl', l); } }; if (window.innerWidth <= 760) { const r = dg.getBoundingClientRect(); const ih = window.innerHeight; if (dd._n === undefined) setQ(0); if (!dg._t0 && r.width > 0 && r.top < ih * 0.6 && r.bottom > ih * 0.3) { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { dg._t0 = 1; setQ(1); } else { const t0 = dg._t0 = performance.now(); const run = () => { const q = Math.min(1, (performance.now() - t0) / 4100); setQ(q); if (q < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); } } } else if (dd._n !== undefined && !dg._t0) { dd._n = undefined; dd.style.removeProperty('--d'); dd.setAttribute('aria-label', '41'); dg._l = undefined; dg.style.removeProperty('--dl'); } } } if (this.root) { if (!this._rgcL) { this._rgcL = 1; this.root.addEventListener('click', (e) => { const cb = e.target.closest && e.target.closest('.tsp-rgc button'); if (!cb) return; e.preventDefault(); e.stopPropagation(); const sec = cb.closest('#stukken, #nummers'); const o = sec && sec.querySelectorAll('[role="radiogroup"] button')[+cb.getAttribute('data-ci')]; if (o) o.click(); }, true); } ['#stukken', '#nummers'].forEach((sid) => { const sec = this.root.querySelector(sid); const rg = sec && sec.querySelector('[role="radiogroup"]'); if (!rg || window.innerWidth > 760) return; let h = ''; rg.querySelectorAll('button').forEach((o, i) => { h += o.outerHTML.replace('<button', '<button data-ci="' + i + '" tabindex="-1"').replace(/ role="radio"/, ''); }); sec.querySelectorAll('.tsp-nc').forEach((nc, ni) => { let d = nc.querySelector(':scope > .tsp-rgc'); if (ni === 0) { if (d) d.remove(); return; } if (!d) { d = document.createElement('div'); d.className = 'tsp-rgc'; d.setAttribute('aria-hidden', 'true'); nc.appendChild(d); } if (d._h !== h) { d._h = h; d.innerHTML = h; } }); }); } if (this.root && window.innerWidth <= 760) { const pt = this.root.querySelector('[data-page="Product"] #pieces > div:nth-child(2)'); if (pt && pt.children.length) { let dw = pt.parentElement.querySelector(':scope > .tsp-pdots'); const n = pt.querySelectorAll(':scope > a').length; if (!dw || dw._n !== n) { if (dw) dw.remove(); dw = document.createElement('div'); dw.className = 'tsp-pdots'; dw._n = n; for (let i = 0; i < n; i++) { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Piece ' + (i + 1)); b.addEventListener('click', () => { pt.scrollTo({ left: i * pt.clientWidth, behavior: 'smooth' }); }); dw.appendChild(b); } pt.after(dw); } const a = Math.round(pt.scrollLeft / Math.max(1, pt.clientWidth)); if (dw._a !== a) { dw._a = a; [...dw.children].forEach((b, i) => b.classList.toggle('on', i === a)); } } }
       if (this.walls && this.wlc) { const r = this.walls.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight && r.width > 0) { const W = this._w, k = this._rm ? 1 : .12; W.x += (W.tx - W.x) * k; W.y += (W.ty - W.y) * k; W.r += (W.tr - W.r) * (this._rm ? 1 : .08); this.wlc.setAttribute('cx', W.x.toFixed(1)); this.wlc.setAttribute('cy', W.y.toFixed(1)); this.wlc.setAttribute('r', W.r.toFixed(1)); if (this.wturb && !this._rm && t - this._wl2 > 40) { this._wl2 = t; const q = t / 1000; this.wturb.setAttribute('baseFrequency', (0.0025 + Math.sin(q * .3) * .0004).toFixed(5) + ' ' + (0.07 + Math.sin(q * .5) * .006).toFixed(5)); } } }
       if (this.fl) { const fr = this.fl.getBoundingClientRect(), mid = window.innerHeight / 2, fin = fr.height > 0 && fr.top < mid && fr.bottom > mid; if (fin && !this._flIn) this._sfx('zaklamp'); this._flIn = fin; }
       if (this.lit && this.fl) { const tch = window.innerWidth <= 760 && window.matchMedia && window.matchMedia('(hover: none)').matches; if (tch && this._flT !== this.fl) { this._flT = this.fl; const th = (e) => { const p = e.touches && e.touches[0]; if (!p || !this.fl) return; const r = this.fl.getBoundingClientRect(); this._gx = (p.clientX - r.left) / r.width; this._gy = (p.clientY - r.top) / r.height; if (performance.now() - this._flu > 900 || this._lr < 20) { this._lx = this._gx; this._ly = this._gy; } this._flu = performance.now(); }; this.fl.addEventListener('touchstart', th, { passive: true }); this.fl.addEventListener('touchmove', th, { passive: true }); } if (!tch && t - this._flu > 2500) { const q = t / 1000; this._gx = .6 + Math.cos(q * .45) * .24; this._gy = .42 + Math.sin(q * .7) * .1; } const k = this._rm ? 1 : .22; this._lx += (this._gx - this._lx) * k; this._ly += (this._gy - this._ly) * k; this.lit.style.setProperty('--x', (this._lx * 100).toFixed(2) + '%'); this.lit.style.setProperty('--y', (this._ly * 100).toFixed(2) + '%'); const rt = tch ? (t - this._flu < 900 ? 170 : 0) : Math.max(240, Math.min(420, this.fl.clientWidth * .24)); this._lr = this._lr == null ? rt : this._lr + (rt - this._lr) * (tch ? (rt > this._lr ? .25 : .06) : 1); this.lit.style.setProperty('--rad', this._lr.toFixed(1) + 'px'); } if (!this.turb || !this.water || this._rm || t - this._wl < 40) return; const r = this.water.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; this._wl = t; const q = t / 1000; this.turb.setAttribute('baseFrequency', (0.0018 + Math.sin(q * 0.3) * 0.0003).toFixed(5) + ' ' + (0.05 + Math.sin(q * 0.5) * 0.005).toFixed(5)); if (this.off) { this.off.setAttribute('dx', (Math.cos(q * 0.35) * 90).toFixed(1)); this.off.setAttribute('dy', (Math.sin(q * 0.6) * 40).toFixed(1)); } };
