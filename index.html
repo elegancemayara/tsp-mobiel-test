@@ -685,6 +685,10 @@ footer:has(.tsp-ft){padding-top:42px!important}
 .tsp-gform form input{flex:1 1 auto!important;min-width:0;padding:16px 14px!important;background:transparent!important;border:1px solid #6B6B64!important}
 .tsp-gform form button{flex:0 0 auto;white-space:nowrap;padding:16px 16px!important;letter-spacing:.2em!important}
 }
+/* 18 dec 17:25 winkelvouw: kleurknoppen, pijlen en streepjes blijven boven de vouwanimatie */
+.tsp-reveal.tsp-atbrv{transform:none!important;animation:none!important;opacity:1!important}
+.tsp-nc.tsp-atbon>:is(.tsp-rgc,.tsp-na,.tsp-nd){z-index:9995!important}
+.tsp-nc.tsp-atbon>.tsp-nd{position:absolute}
 
 /* CONV-MOBILE v1 end */
 .tsp-fx{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:9990}.tsp-bagn{display:inline-block;transform-origin:50% 60%}
@@ -1588,7 +1592,8 @@ class Component extends DCLogic {
     });
     const packet = src, scr = mk(), sx = scr.getContext('2d');
     const a = img.getBoundingClientRect(), tb = this.bagEl.getBoundingClientRect(), hd = this.bagEl.closest('header'), hdB = hd ? hd.getBoundingClientRect().bottom : 0;
-    const k = Math.max(a.width / 900, a.height / IH), ox = a.left + (a.width - 900 * k) / 2, oy = a.top + (a.height - IH * k) / 2;
+    const fc = img.closest('.tsp-nc'), rv = img.closest('.tsp-reveal'); if (fc) fc.classList.add('tsp-atbon'); if (rv) rv.classList.add('tsp-atbrv'); const sim = [...img.querySelectorAll('.tsp-sl:first-child img')].find((x) => +getComputedStyle(x).opacity > .5); let a2 = sim ? sim.getBoundingClientRect() : a; if (Math.abs(a2.width - a.width) < 2 && Math.abs(a2.height - a.height) < 2) a2 = a; // knoppen/pijlen/streepjes blijven boven de animatie; vouw start op de echte (evt. verkleinde) foto
+    const k = Math.max(a2.width / 900, a2.height / IH), ox = a2.left + (a2.width - 900 * k) / 2, oy = a2.top + (a2.height - IH * k) / 2;
     const [bx, by, bw, bh] = PLN.box, bcx = bx + bw / 2, bcy = by + bh / 2, sS = 367 / Math.sqrt(bw * bh), qx = ox + k * bcx, qy = oy + k * bcy, pcx = ox + k * 450, pcy = oy + k * IH / 2; // pakketje = maat gevouwen tee, vertrekt vanuit het midden
     const tx = tb.left + 8, ty = tb.top + tb.height / 2 + 1, kEnd = 24 / bw;
     const piece = (mv, t) => { const s = Math.cos(Math.PI * t), lift = Math.sin(Math.PI * t), fr = mv.dir === 'front'; if (!fr && s <= 0) return;
@@ -1602,7 +1607,8 @@ class Component extends DCLogic {
     const base = () => cx.setTransform(dpr * k, 0, 0, dpr * k, dpr * ox, dpr * oy);
     const soft = (v) => { cx.shadowColor = 'rgba(8,11,13,.22)'; cx.shadowBlur = 14 * v * k * dpr; cx.shadowOffsetY = 6 * v * k * dpr; };
     const off = () => { cx.shadowColor = 'transparent'; cx.shadowBlur = 0; cx.shadowOffsetY = 0; };
-    const plateAt = (al) => { cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.beginPath(); const hb = Math.max(a.top, hdB); cx.rect(dpr * a.left, dpr * hb, dpr * a.width, dpr * Math.max(0, a.bottom - hb)); cx.clip(); base(); cx.globalAlpha = al; cx.drawImage(plate, 0, 0, 900, IH); cx.restore(); };
+    const plateAt = (al) => { cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.beginPath(); const hb = Math.max(a.top, hdB); cx.rect(dpr * a.left, dpr * hb, dpr * a.width, dpr * Math.max(0, a.bottom - hb)); cx.clip(); cx.globalAlpha = al; if (a2 !== a) { cx.fillStyle = pfc; cx.fillRect(dpr * a.left, dpr * hb, dpr * a.width, dpr * Math.max(0, a.bottom - hb)); } base(); cx.drawImage(a2 !== a ? pms : plate, 0, 0, 900, IH); cx.restore(); };
+    let pfc = '#E1E0DC', pms = plate; if (a2 !== a) { try { pms = mk(); const g = pms.getContext('2d'); g.drawImage(plate, 0, 0, 900, IH); const d = g.getImageData(6, 6, 1, 1).data; pfc = 'rgb(' + d[0] + ',' + d[1] + ',' + d[2] + ')'; g.globalCompositeOperation = 'destination-in'; let gr = g.createLinearGradient(0, 0, 900, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(.05, '#000'); gr.addColorStop(.95, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 900, IH); gr = g.createLinearGradient(0, 0, 0, IH); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(.07, '#000'); gr.addColorStop(1, '#000'); g.fillStyle = gr; g.fillRect(0, 0, 900, IH); } catch (e) { pms = plate; } } // plaat met zachte randen, zoals de verkleinde foto op mobiel
     const gc0 = mk(); gc0.getContext('2d').drawImage(cut, m.x, m.y);
     const io = img.animate([{ opacity: 1 }, { opacity: 0 }], { duration: dl * 1.4, easing: 'ease-out', fill: 'forwards' });
     const t0 = performance.now(); let hit = false;
@@ -1621,7 +1627,7 @@ class Component extends DCLogic {
         cx.globalAlpha = p > .82 ? Math.max(0, 1 - (p - .82) / .18) : 1; soft(1 - p); cx.drawImage(packet, 0, 0); cx.globalAlpha = 1;
         if (p > .86 && !hit) { hit = true; done(); requestAnimationFrame(() => { this._atbTick(); setTimeout(() => this._atbGlow(), 220); }); } }
       else if (e < tE) { if (!hit) { hit = true; done(); requestAnimationFrame(() => { this._atbTick(); setTimeout(() => this._atbGlow(), 220); }); } if (io.playState !== 'idle') { io.cancel(); } plateAt(1 - bez(.2, .6, .2, 1)((e - tT) / 520)); }
-      else { cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); A.busy = false; return; }
+      else { cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); A.busy = false; if (fc) fc.classList.remove('tsp-atbon'); if (rv) rv.classList.remove('tsp-atbrv'); return; }
       off(); cx.setTransform(1, 0, 0, 1, 0, 0); requestAnimationFrame(fr);
     };
     requestAnimationFrame(fr);
