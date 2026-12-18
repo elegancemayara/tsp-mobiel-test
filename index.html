@@ -649,6 +649,13 @@ div:has(>.tsp-an1) .tsp-cd{color:#080B0D!important}
 #credits>div:last-child h2{white-space:nowrap!important;font-size:min(11vw,46px)!important;line-height:1!important}
 }
 @media (max-width:760px){#credits>div:last-child h2 br{display:none}}
+/* 18 dec 16:50 HEAR IT FIRST naast e-mailveld; footer boven logo = ruimte onder logo (≤760) */
+@media (max-width:760px){
+#credits form{flex-wrap:nowrap!important;max-width:none!important}
+#credits form input{flex:1 1 auto!important;min-width:0;padding:16px 14px!important}
+#credits form button{flex:0 0 auto;white-space:nowrap;padding:16px 16px!important;letter-spacing:.2em!important}
+footer:has(.tsp-ft){padding-top:42px!important}
+}
 
 /* CONV-MOBILE v1 end */
 .tsp-fx{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:9990}.tsp-bagn{display:inline-block;transform-origin:50% 60%}
