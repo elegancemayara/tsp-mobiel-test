@@ -1157,33 +1157,35 @@ footer .tsp-ft>div.tsp-fo>a:last-child{padding-bottom:20px}
 @media (max-width:760px){
 [data-page="Product"] #top>div:has(>h1){margin-top:-8px!important;padding-top:2px!important;row-gap:16px!important}
 }
-/* 18 dec 23:55 Boek mobiel: altijd lezen op de rechterpagina, links strook van de omgeslagen pagina + duidelijke vouw; pijlen + puntjes onder het boek (Mayara 23:53) */
+/* 19 dec 00:05 Boek mobiel: open boek loopt links door tot de schermrand (linkerpagina valt buiten beeld), ronde vouw in het midden, lezen altijd rechts; puntjes onder het boek (Mayara 00:02) */
 @media (max-width:760px){
-[data-page="Story"] #boek .tsp-bkrow{--pk:30px;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;column-gap:14px!important;row-gap:22px!important;padding-left:0!important;padding-right:0!important;--bw:min(calc(100vw - 80px),calc((100svh - 330px)/1.38))!important}
-[data-page="Story"] #boek .tsp-bkrow>.tsp-bkb{order:0!important;margin-left:calc(50% - (var(--bw) + var(--pk)) / 2)!important;margin-right:calc(50% - (var(--bw) + var(--pk)) / 2)!important}
+[data-page="Story"] #boek .tsp-bkrow{--bw:min(calc(100vw - 92px),calc((100svh - 236px)/1.5))!important;--pk:calc(100vw - var(--bw) - 24px);flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;column-gap:14px!important;row-gap:38px!important;padding-left:0!important;padding-right:0!important;overflow:visible!important}
+[data-page="Story"] #boek .tsp-bkb>div{height:calc(var(--pw) * 1.5)!important}
+[data-page="Story"] #boek{row-gap:14px!important}
+[data-page="Story"] #boek{overflow:hidden!important}
+[data-page="Story"] #boek .tsp-bkrow>.tsp-bkb{order:0!important}
 [data-page="Story"] #boek .tsp-bkrow>.tsp-bkb.tsp-bkCv{margin-left:calc(50% - var(--bw) / 2)!important;margin-right:calc(50% - var(--bw) / 2)!important}
-[data-page="Story"] #boek .tsp-bkrow>div:not(.tsp-bkb):first-child{order:1!important;margin:0!important}
-[data-page="Story"] #boek .tsp-bkrow>.tsp-bkd{order:2;display:flex;align-items:center;gap:9px}
-[data-page="Story"] #boek .tsp-bkrow>div:not(.tsp-bkb):not(.tsp-bkd):last-of-type{order:3!important;margin:0!important}
+[data-page="Story"] #boek .tsp-bkrow>.tsp-bkb:not(.tsp-bkCv){margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw + 24px)!important}
+[data-page="Story"] #boek .tsp-bkrow>div:not(.tsp-bkb):not(.tsp-bkd){display:none!important}
+[data-page="Story"] #boek .tsp-bkrow>.tsp-bkd{order:2;display:flex;align-items:center;gap:9px;flex:0 0 100%;justify-content:center}
 [data-page="Story"] #boek .tsp-bkd>i{display:block;width:8px;height:8px;border-radius:4px;background:rgba(242,242,240,.35);transition:width .3s ease,background .3s ease}
 [data-page="Story"] #boek .tsp-bkd>i.on{width:30px;background:#F2F2F0}
-[data-page="Story"] #boek .tsp-bkrow>div:not(.tsp-bkb):not(.tsp-bkd){display:none!important}
-[data-page="Story"] #boek .tsp-bkrow>div:not(.tsp-bkb):not(.tsp-bkd) button{width:30px!important;height:30px!important}
 [data-page="Story"] #boek>span:last-child{display:none!important}
 [data-page="Story"] #boek .tsp-bkb{position:relative}
-[data-page="Story"] #boek .tsp-bkb:not(.tsp-bkCv){box-sizing:content-box!important;width:var(--bw)!important;flex:0 0 auto!important;border-left:var(--pk) solid #e7e2d7!important;border-image:linear-gradient(90deg,#d6d0c3 0%,#ebe6db 55%,#e2ddd1 85%,#b9b2a3 100%) 1!important;border-right:0!important}
-[data-page="Story"] #boek .tsp-bkb.tsp-bkR:not(.tsp-bkCv){border-left-color:transparent!important;border-image:none!important;width:calc(var(--bw) + var(--pk))!important;border-left-width:0!important}
-[data-page="Story"] #boek .tsp-bkb.tsp-bkR:not(.tsp-bkCv)>div{transform:translateX(calc(var(--pk) - var(--bw)))!important}
-[data-page="Story"] #boek .tsp-bkb.tsp-bkL>div{transform:translateX(0)!important}
-[data-page="Story"] #boek .tsp-bkb:not(.tsp-bkCv)::after{content:"";position:absolute;top:0;bottom:0;width:36px;pointer-events:none;z-index:3;background:linear-gradient(90deg,rgba(30,25,18,.05),rgba(30,25,18,.22) 40%,rgba(20,16,10,.55) 50%,rgba(30,25,18,.18) 60%,rgba(30,25,18,0))}
-[data-page="Story"] #boek .tsp-bkb.tsp-bkR:not(.tsp-bkCv)::after{left:calc(var(--pk) - 18px)}
-[data-page="Story"] #boek .tsp-bkb.tsp-bkL::after{left:-18px}
-[data-page="Story"] #boek .tsp-bkb:not(.tsp-bkCv){box-shadow:-1px -1px 0 #e9e6dd,-2px -2px 0 #bdb8ab,-3px -3px 0 #e9e6dd,1px -1px 0 #e9e6dd,2px -2px 0 #bdb8ab,3px -3px 0 #e9e6dd,4px -4px 0 #bdb8ab,5px -5px 0 #e4e0d6,6px -6px 0 #b3aea0,7px -7px 0 #15181a,14px 16px 26px rgba(0,0,0,.5)!important}
+[data-page="Story"] #boek .tsp-bkb:not(.tsp-bkCv){box-sizing:content-box!important;flex:0 0 auto!important;border-right:0!important;border-image:none!important;
+box-shadow:0 -1px 0 #e9e6dd,0 -2px 0 #bdb8ab,1px -3px 0 #e9e6dd,2px -4px 0 #bdb8ab,3px -5px 0 #e4e0d6,4px -6px 0 #b3aea0,1px 0 0 #e9e6dd,2px 0 0 #bdb8ab,3px -1px 0 #e9e6dd,4px -2px 0 #bdb8ab,5px -3px 0 #e4e0d6,6px -4px 0 #b3aea0,7px -5px 0 #15181a,0 18px 30px rgba(0,0,0,.5)!important}
+[data-page="Story"] #boek .tsp-bkb.tsp-bkR:not(.tsp-bkCv)>div{transform:translateX(calc(var(--bw) * -1))!important}
+[data-page="Story"] #boek .tsp-bkb:not(.tsp-bkCv){overflow:hidden!important;width:var(--bw)!important;border-left:var(--pk) solid transparent!important;border-image:none!important;background:linear-gradient(90deg,#e4e0d5 0%,#eeeae1 34%,#e8e3d8 58%,#d6d0c2 74%,#b9b2a2 87%,#8a8373 96%,#5a5448 100%) left top/var(--pk) 100% no-repeat!important;background-origin:border-box!important;background-clip:border-box!important}
+[data-page="Story"] #boek .tsp-bkb.tsp-bkL:not(.tsp-bkCv)>div{transform:translateX(0)!important}
+[data-page="Story"] #boek .tsp-bkb:not(.tsp-bkCv)::before{content:"";position:absolute;top:0;bottom:0;pointer-events:none;z-index:3;width:var(--pk);background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.06) 40%,rgba(60,50,35,.10) 75%,rgba(40,32,20,.32) 94%,rgba(25,20,12,.5) 100%)}
+[data-page="Story"] #boek .tsp-bkb:not(.tsp-bkCv)::before{left:calc(var(--pk) * -1)}
+[data-page="Story"] #boek .tsp-bkb:not(.tsp-bkCv)::after{content:"";position:absolute;top:0;bottom:0;width:46px;pointer-events:none;z-index:3;background:linear-gradient(90deg,rgba(25,20,12,.45) 0%,rgba(40,32,20,.22) 18%,rgba(60,50,35,.08) 50%,rgba(60,50,35,0) 100%)}
+[data-page="Story"] #boek .tsp-bkb:not(.tsp-bkCv)::after{left:0}
 }
 /* 18 dec 23:38 Story #boek ≤760 = één volle pagina, boek in het midden (Mayara: focus op het boek) */
 @media (max-width:760px){
-[data-page="Story"] #boek{min-height:calc(100svh - 58px)!important;justify-content:center!important;row-gap:30px!important;box-sizing:border-box}
-[data-page="Story"] #boek .tsp-bkrow{--bw:min(calc(100vw - 126px),calc((100svh - 250px)/1.38))!important}
+[data-page="Story"] #boek{min-height:calc(100svh - 58px)!important;justify-content:center!important;box-sizing:border-box}
+/* --bw: zie 19 dec 00:05 blok */
 }
 /* 18 dec 23:41 PDP ≤760: mini-marges kleiner zodat kleurknoppen heel in beeld (Mayara) */
 @media (max-width:760px){
