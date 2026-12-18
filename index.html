@@ -912,6 +912,14 @@ footer:has(.tsp-ft){padding-top:42px!important}
 [data-page="Product"] #maat>div:nth-child(2)>div:has(>span+span)>span:first-child{display:none!important}
 [data-page="Product"] #maat>div:nth-child(2)>div:has(>span+span)>span:last-child{white-space:nowrap!important;font-size:min(12px,2.7vw)!important;line-height:1.4!important}
 }
+/* 18 dec 20:30 Six details: foto groter, kop 4 regels */
+@media (max-width:760px){
+[data-page="Product"] #anatomie{grid-template-columns:59% minmax(0,1fr)!important;column-gap:12px!important;row-gap:10px!important;padding-top:12px!important;padding-bottom:10px!important;padding-right:14px!important}
+[data-page="Product"] #anatomie>div:first-child{align-self:end}
+[data-page="Product"] #anatomie h2{white-space:normal!important;font-size:min(18px,4.35vw)!important;line-height:1.1!important;align-self:end;padding-bottom:4px}
+[data-page="Product"] #anatomie h2::first-line{font-size:2.1em;line-height:1}
+[data-page="Product"] #anatomie>div:nth-child(2)>div button{padding-top:3px!important;padding-bottom:3px!important}
+}
 
 /* CONV-MOBILE v1 end */
 .tsp-fx{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:9990}.tsp-bagn{display:inline-block;transform-origin:50% 60%}
