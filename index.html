@@ -1402,6 +1402,8 @@ class Component extends DCLogic {
     this._atbPre = () => { ['pointermove', 'touchstart', 'scroll', 'keydown'].forEach((t) => window.removeEventListener(t, this._atbPre, true)); clearTimeout(this._atbT); this._atbT = setTimeout(() => { try { this._atbFold(null, '', null); } catch (e) {} }, 700); }; ['pointermove', 'touchstart', 'scroll', 'keydown'].forEach((t) => window.addEventListener(t, this._atbPre, { capture: true, passive: true })); // vouw-beelden pas na eerste interactie laden
     this._g1 = (e) => { if (this._gest) return; if (e && e.target && e.target.closest && e.target.closest('[data-c="Sound"]')) return; this._gest = true; ['pointerdown', 'keydown', 'touchstart'].forEach((t) => window.removeEventListener(t, this._g1, true)); if (this.state.snd) this._music(true); };
     ['pointerdown', 'keydown', 'touchstart'].forEach((t) => window.addEventListener(t, this._g1, true));
+    this._unlk = () => { const ac = this._ac; if (!ac) return; if (ac.state === 'running') { ['touchend', 'click', 'keydown'].forEach((t) => window.removeEventListener(t, this._unlk, true)); return; } if (this.state.snd && !document.hidden) { try { const r = ac.resume(); if (r && r.then) r.then(() => { if (this._msrc) this._fade(0.22, 3); }).catch(() => {}); } catch (e) {} } }; // mobiel: touchstart telt niet als gebruikersactie, dus audio pas vrijgeven bij tikken
+    ['touchend', 'click', 'keydown'].forEach((t) => window.addEventListener(t, this._unlk, true));
     this._tick = () => this.tick();
     this._wake = () => this.wake();
     this._pm = (e) => this.pmove(e);
