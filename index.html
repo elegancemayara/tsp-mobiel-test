@@ -1597,6 +1597,8 @@ img::before{content:"";display:block;width:100%;height:100%;background:rgba(128,
 .tsp-ayG{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:72px 16px}
 .tsp-ayI{display:grid;gap:40px 16px}
 .tsp-ayc{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tsp-ay3 .tsp-ayc>.tsp-ayb{margin-top:auto;align-self:stretch;width:100%;box-sizing:border-box}
+@supports (grid-template-rows:subgrid){.tsp-ayI .tsp-ayc{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:8px;align-content:start}.tsp-ayc>.tsp-ayb{align-self:end}}
 .tsp-ayim{position:relative;display:block;aspect-ratio:5/6;background:#E4E2E0;overflow:hidden;margin-bottom:8px}
 .tsp-ayim.sq{aspect-ratio:8/5;background:#E4E2E0}
 .tsp-ayim img{display:block}
@@ -1654,7 +1656,13 @@ img::before{content:"";display:block;width:100%;height:100%;background:rgba(128,
 .tsp-ayn{font-size:11px;letter-spacing:.14em;flex-direction:column;gap:4px}
 .tsp-ay3 .tsp-ayn{flex-direction:row}
 .tsp-ayd1{font-size:12px}
-.tsp-ayf button{padding:0 12px!important}
+.tsp-ayh>div[role=radiogroup]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important;width:100%}
+.tsp-ayh>div[role=radiogroup]>span{grid-column:1/-1;margin:0 0 4px!important}
+.tsp-ayh>div[role=radiogroup]>button,.tsp-aybuy .ro>button{justify-content:center;padding:0 6px!important;gap:8px!important;min-width:0!important}
+.tsp-ayf{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tsp-ayf button{padding:0 4px!important;letter-spacing:.18em!important}
+.tsp-aybuy .ro{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.tsp-aybuy .ro>button{font-size:10px!important;letter-spacing:.16em!important}
 .tsp-aypd{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:18px}
 .tsp-aygal{grid-template-columns:minmax(0,1fr)}
 .tsp-ayth{order:2;flex-direction:row;overflow-x:auto;gap:8px}
@@ -2853,6 +2861,8 @@ class Component extends DCLogic {
       const btnS = (on) => 'display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; background: transparent; color: inherit; font-family: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0.24em; cursor: pointer; border: 1px solid ' + (on ? 'currentColor' : 'rgba(128,128,120,.35)');
       const szS = (on) => 'min-width: 52px; min-height: 44px; padding: 0 10px; background: ' + (on ? '#080B0D' : 'transparent') + '; color: ' + (on ? '#F2F2F0' : '#080B0D') + '; border: 1px solid #080B0D; font-family: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; cursor: pointer';
       const TTN = { bone: 'BONE / ONYX', olive: 'OLIVE / ONYX' };
+      const TIN = { bone: { nek: '7fd4626776f6445c4deb10f5102889be', voer: '5f6479ca981e57e46027810dcd81fd72', band: 'f2745e35246a0a1315173a10af5b38f8', qr: '5f9a4014b288c5f4263910a9cd471051', zak: '17d6b4352280a495f4bffaeea1da05e6' }, olive: { nek: 'bf50a04b5c7909b9687da552c7e94521', voer: '915099a2a17fdb3dde7a804baa23bf0d', band: '3cd90fd7994325c503fbf181bce38994', qr: '87aafbfabfd8bbcbcc56b9a9a13587d0', zak: '0275b91f18456f9f92d1b432430e440e' } };
+      const TI = (k, c) => 'c/' + TSP_W((TIN[c] || TIN.bone)[k]);
       const HB = { onyx: '5833930af6c602cb22b8f0631a6bd778', bone: '9ebdd97d7cce37dc1acfb248a0f3264b', olive: '2e795cab1004292fcc4223d8ae5d348a' };
       const CS = { onyx: 'e3abda12bf4919550cab9c843aa5d387', bone: 'e1e6fcc60a893f0f90685ff64d1cd0fb', olive: 'bd6523130a8f3b86236ca15fdb8f0578' };
       const ghost = (i, c, v) => B(i === 2 && v === 'back' ? HB[c] : i === 0 && v === 'side' ? CS[c] : GH[c][i]);
@@ -2892,9 +2902,9 @@ class Component extends DCLogic {
         const dc = d.cols.indexOf(st.arc) > -1 ? st.arc : (d.cols.indexOf(col) > -1 ? col : (d.cols[0] === 'onyx' ? 'onyx' : tc));
         const isTT = d.cols[0] !== 'onyx', cName = isTT ? TTN[dc] : sets[dc].name, lg = st.arl || 'front';
         const gal = AV === 'hoodie' ? [[ghost(2, dc, lg), '41 Days Hoodie, ' + (lg === 'back' ? 'logo across the back' : 'logo on the chest')], [B(GH[dc][3]), '41 Days Sweatpants'], [ghost(2, dc, lg === 'back' ? 'front' : 'back'), '41 Days Hoodie, the other side']]
-          : AV === 'track' ? [[TT('set', dc), 'The Track Set worn'], [TT('zipM', dc), 'Two-tone zip jacket worn'], [TT('zipF', dc), 'Two-tone zip jacket, front'], [TT('pF', dc), 'Two-tone sweatpants, front'], [TT('zipD', dc), 'Where the Onyx meets the colour']]
-          : AV === 'zip' ? [[TT('zipF', dc), 'Two-tone zip jacket, front'], [TT('zipM', dc), 'Two-tone zip jacket worn'], [TT('zipB', dc), 'Two-tone zip jacket, back'], [TT('zipD', dc), 'Where the Onyx meets the colour'], [TT('set', dc), 'Worn as The Track Set']]
-          : [[TT('pF', dc), 'Two-tone sweatpants, front'], [TT('pM', dc), 'Two-tone sweatpants worn'], [TT('pB', dc), 'Two-tone sweatpants, back'], [TT('set', dc), 'Worn as The Track Set']];
+          : AV === 'track' ? [[TT('set', dc), 'The Track Set worn'], [TT('zipM', dc), 'Two-tone zip jacket worn'], [TT('zipF', dc), 'Two-tone zip jacket, front'], [TT('pF', dc), 'Two-tone sweatpants, front'], [TT('zipD', dc), 'Where the Onyx meets the colour'], [TI('voer', dc), 'The lining'], [TI('zak', dc), 'Inside the pocket']]
+          : AV === 'zip' ? [[TT('zipF', dc), 'Two-tone zip jacket, front'], [TT('zipM', dc), 'Two-tone zip jacket worn'], [TT('zipB', dc), 'Two-tone zip jacket, back'], [TT('zipD', dc), 'Where the Onyx meets the colour'], [TI('nek', dc), 'Inside the neck, numbered'], [TI('voer', dc), 'The lining'], [TT('set', dc), 'Worn as The Track Set']]
+          : [[TT('pF', dc), 'Two-tone sweatpants, front'], [TT('pM', dc), 'Two-tone sweatpants worn'], [TT('pB', dc), 'Two-tone sweatpants, back'], [TI('band', dc), 'Inside the waistband, numbered'], [TI('zak', dc), 'Inside the pocket'], [TI('qr', dc), 'Scan your piece'], [TT('set', dc), 'Worn as The Track Set']];
         const gi = Math.min(st.ari || 0, gal.length - 1);
         const ss = st.ars || {};
         const sizeRows = d.sizes.map((lab, r) => ({ label: lab, sizes: ['S', 'M', 'L', 'XL', 'XXL'].map((z) => { const on = (ss[r] || 'M') === z; return { name: z, on: on ? 'true' : 'false', style: szS(on), pick: () => this.setState({ ars: { ...ss, [r]: z } }) }; }) }));
