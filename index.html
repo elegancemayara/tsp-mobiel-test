@@ -2345,9 +2345,11 @@ class Component extends DCLogic {
     const A = this._atb || (this._atb = (() => {
       const META = {"hoodie-onyx":{"x":112,"y":134,"w":674,"h":849,"col":[27,27,27],"ih":1125},"hoodie-bone":{"x":110,"y":136,"w":678,"h":847,"col":[200,187,167],"ih":1125},"hoodie-olive":{"x":113,"y":134,"w":674,"h":849,"col":[55,55,39],"ih":1125},"tee-onyx":{"x":68,"y":192,"w":762,"h":742,"col":[28,28,27],"ih":1125},"tee-bone":{"x":68,"y":192,"w":762,"h":738,"col":[209,201,189],"ih":1125},"tee-olive":{"x":68,"y":192,"w":762,"h":742,"col":[57,58,39],"ih":1125},"sweatpants-onyx":{"x":222,"y":109,"w":455,"h":913,"col":[30,30,30],"ih":1125},"sweatpants-bone":{"x":218,"y":108,"w":461,"h":914,"col":[205,195,182],"ih":1125},"sweatpants-olive":{"x":222,"y":108,"w":455,"h":914,"col":[60,62,39],"ih":1125} }, U = {"hoodie-onyx":["c/d9702fa1e730f0f939e1312ca769c3a1","c/99d71fcbf206147a559db7c4814cdd47","c/92846de97fb227fb2ddf07b2f7c0671d"],"hoodie-bone":["c/5df10be4025328c5010bc5f5fb23279b","c/2d842d182f2387ef59bb48d92e272365","c/f80e2445aebddcea73ff66a4e210f86e"],"hoodie-olive":["c/53d7a2f119a39d658eee611b2bd6fbef","c/2c1734514d58084f177ff95aa98795b0","c/65ddbe0be14be1c043d0d1e7c065f616"],"tee-onyx":["c/a36bf9a329647204ae7687dc01fd0fc6","c/e05f69e9757aad5c34ee4aa64237b83e"],"tee-bone":["c/0d5d44ea6eacf86acdf748a774cdef9e","c/731aa2dc4e01e06b872cda0bf83043f8"],"tee-olive":["c/4ccccab3bce6ff6aa3a98d6e7f13b478","c/f75c80b35da7a4b7a5098fbcc0036e9e"],"sweatpants-onyx":["c/0fd941a6dc70c4b1618da387acaa89cc","c/ce178ac8b9f1e2da710725de0bfc0df0"],"sweatpants-bone":["c/c82cd4d39b08ed19e62fb8602b55d018","c/9a540e1316c8687c26a25a9228c83107"],"sweatpants-olive":["c/a0d8f1188846ef1d3ec3796ab8e8cdd2","c/18ca08ccc07cc7a343bd88d14ff7b9b7"]}, L = (u) => { const i = new Image(); i.src = u; return i; }, CUT = {}, PL = {}, BK = {};
       for (const k in U) { CUT[k] = L(U[k][0]); PL[k] = L(U[k][1]); if (U[k][2]) BK[k] = L(U[k][2]); }
-      return { META, CUT, PL, BK, busy: false };
+      const CU = { "cap-onyx": ['c/dcaa1940a9f0d84c7b8d81c55f17e330', 'c/30ca11cd29c9a8406cd61f12f59d4044', 'c/9ac561c99433c71bba36492eb13cd15e', 'c/3bdba4eefd8b1e8c8d45b08a2d741ce5', 'c/ace35707c9016ae25bcb954f09d91991'], "cap-bone": ['c/c8fd759b52b4407de3dab5deab5191fb', 'c/8741e382303b63cc33e27306347fd13e', 'c/2f992139cf6cb0a6aaa6134150b6a68b', 'c/b3625b69768d57ae7e46ecdf12c6635b', 'c/2e839f1c10deb1286541cd9f902dcf0d'], "cap-olive": ['c/dfa83c54e7c25b78461ac7267a0f934a', 'c/38dda15f1fe813ab1a9cb965a2417d66', 'c/f702027d1714bae848fb4c44c5f0aa2b', 'c/aa8f195633e2dbee042f7f60f5b1f272', 'c/ce837fded6de79b1409bf9c5871af577'] }, CAP = {}; for (const k in CU) CAP[k] = CU[k].map(L); // pet: ghost + 3 inpakfases (uitgesneden) + lege plaat
+      return { META, CUT, PL, BK, CAP, CM: { "cap-onyx": { x: 99, y: 209, w: 700, h: 655 }, "cap-bone": { x: 92, y: 214, w: 703, h: 650 }, "cap-olive": { x: 96, y: 210, w: 704, h: 652 } }, busy: false };
     })());
     if (!img) return;
+    if (key.startsWith('cap')) { this._atbCap(img, key, done, A); return; }
     const m = A.META[key] || {}, IH = m.ih || 1080, cut = A.CUT[key], plate = A.PL[key];
     if (!m || !cut.complete || !plate.complete || !cut.naturalWidth || !this.fxEl || A.busy) { done(); this._atbGlow(); return; }
     A.busy = true;
@@ -2430,11 +2432,53 @@ class Component extends DCLogic {
     };
     requestAnimationFrame(fr);
   }
+  _atbCap(img, key, done, A) { // PET (Mayara 18 dec): achterkant kroon induwen in 3 fases, netjes ingepakt, dan naar het tasje
+    const m = A.CM[key], fs = A.CAP[key], IH = 1125;
+    if (!m || !fs || fs.some((x) => !x.complete || !x.naturalWidth) || !this.fxEl || !this.bagEl || A.busy) { done(); this._atbGlow(); return; }
+    A.busy = true;
+    const cv = this.fxEl, cx = cv.getContext('2d'), dpr = window.devicePixelRatio || 1;
+    cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
+    const bez = (x1, y1, x2, y2) => (x) => { let t = x; for (let i = 0; i < 8; i++) { const f = 3 * x1 * t * (1 - t) ** 2 + 3 * x2 * t * t * (1 - t) + t ** 3 - x, d = 3 * x1 * (1 - t) ** 2 + 6 * (x2 - x1) * t * (1 - t) + 3 * (1 - x2) * t * t; if (Math.abs(d) < 1e-6) break; t = Math.max(0, Math.min(1, t - f / d)); } return 3 * y1 * t * (1 - t) ** 2 + 3 * y2 * t * t * (1 - t) + t ** 3; };
+    const eFold = bez(.45, 0, .2, 1), eTrav = bez(.33, 0, .15, 1), plate = fs[4], cuts = fs.slice(0, 4);
+    const mk = () => { const c = document.createElement('canvas'); c.width = 900; c.height = IH; return c; }, mix = mk(), mx = mix.getContext('2d');
+    const a = img.getBoundingClientRect(), tb = this.bagEl.getBoundingClientRect(), hd = this.bagEl.closest('header'), hdB = hd ? hd.getBoundingClientRect().bottom : 0;
+    const fc = img.closest('.tsp-nc'), rv = img.closest('.tsp-reveal'); if (fc) fc.classList.add('tsp-atbon'); if (rv) rv.classList.add('tsp-atbrv'); const sim = [...img.querySelectorAll('.tsp-sl:first-child img')].find((x) => +getComputedStyle(x).opacity > .5); let a2 = sim ? sim.getBoundingClientRect() : a; if (Math.abs(a2.width - a.width) < 2 && Math.abs(a2.height - a.height) < 2) a2 = a;
+    const k = Math.max(a2.width / 900, a2.height / IH), ox = a2.left + (a2.width - 900 * k) / 2, oy = a2.top + (a2.height - IH * k) / 2;
+    const bcx = m.x + m.w / 2, bcy = m.y + m.h / 2, sS = 367 / Math.sqrt(m.w * m.h * .8), qx = ox + k * bcx, qy = oy + k * bcy, pcx = ox + k * 450, pcy = oy + k * IH / 2;
+    const tx = tb.left + 8, ty = tb.top + tb.height / 2 + 1, kEnd = 24 / m.w;
+    const isPdp = !img.closest('[data-card] a, .tsp-nc'), dl = isPdp ? 220 : 90, durs = [260, 240, 230], tS = dl + durs.reduce((x, y) => x + y, 0), tC = tS + 200, tT = tC + 360, tE = tT + 520;
+    const base = () => cx.setTransform(dpr * k, 0, 0, dpr * k, dpr * ox, dpr * oy);
+    const soft = (v) => { cx.shadowColor = 'rgba(8,11,13,.22)'; cx.shadowBlur = 14 * v * k * dpr; cx.shadowOffsetY = 6 * v * k * dpr; };
+    const off = () => { cx.shadowColor = 'transparent'; cx.shadowBlur = 0; cx.shadowOffsetY = 0; };
+    const blend = (i, p) => { mx.globalCompositeOperation = 'source-over'; mx.clearRect(0, 0, 900, IH); mx.globalAlpha = 1 - p; mx.drawImage(cuts[i], m.x, m.y); if (p > 0 && cuts[i + 1]) { mx.globalCompositeOperation = 'lighter'; mx.globalAlpha = p; mx.drawImage(cuts[i + 1], m.x, m.y); } mx.globalAlpha = 1; mx.globalCompositeOperation = 'source-over'; return mix; }; // zuivere overvloeiing (geen doorschijnende rand)
+    let pfc = '#E1E0DC', pms = plate; if (a2 !== a) { try { pms = mk(); const g = pms.getContext('2d'); g.drawImage(plate, 0, 0, 900, IH); const d = g.getImageData(6, 6, 1, 1).data; pfc = 'rgb(' + d[0] + ',' + d[1] + ',' + d[2] + ')'; g.globalCompositeOperation = 'destination-in'; let gr = g.createLinearGradient(0, 0, 900, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(.05, '#000'); gr.addColorStop(.95, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 900, IH); gr = g.createLinearGradient(0, 0, 0, IH); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(.07, '#000'); gr.addColorStop(1, '#000'); g.fillStyle = gr; g.fillRect(0, 0, 900, IH); } catch (e) { pms = plate; } }
+    const plateAt = (al) => { cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.beginPath(); const hb = Math.max(a.top, hdB); cx.rect(dpr * a.left, dpr * hb, dpr * a.width, dpr * Math.max(0, a.bottom - hb)); cx.clip(); cx.globalAlpha = al; if (a2 !== a) { cx.fillStyle = pfc; cx.fillRect(dpr * a.left, dpr * hb, dpr * a.width, dpr * Math.max(0, a.bottom - hb)); } base(); cx.drawImage(a2 !== a ? pms : plate, 0, 0, 900, IH); cx.restore(); };
+    const io = img.animate([{ opacity: 1 }, { opacity: 0 }], { duration: dl * 1.4, easing: 'ease-out', fill: 'forwards' });
+    const t0 = performance.now(); let hit = false;
+    const land = () => { if (hit) return; hit = true; done(); requestAnimationFrame(() => { this._atbTick(); setTimeout(() => this._atbGlow(), 220); }); };
+    const fr = (now) => {
+      const e = now - t0; cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height);
+      if (e < tT) plateAt(1);
+      if (e < dl) { base(); soft(e / dl); cx.drawImage(cuts[0], m.x, m.y); }
+      else if (e < tS) { let u = e - dl, i = 0; while (u > durs[i] && i < 2) { u -= durs[i]; i++; } const p = eFold(Math.min(1, u / (durs[i] * .42))), pr = Math.sin(Math.PI * Math.min(1, u / durs[i])) * .018; // korte overvloeiing, dan even vasthouden // kroon wordt ingeduwd: klein drukmoment per fase
+        base(); cx.translate(bcx, m.y + m.h); cx.scale(1 + pr * .4, 1 - pr); cx.translate(-bcx, -(m.y + m.h)); soft(1); cx.drawImage(blend(i, p), 0, 0); }
+      else if (e < tC) { const q = eFold((e - tS) / 200), sc = k * (1 + (sS - 1) * q), x = qx + (pcx - qx) * q, y = qy + (pcy - qy) * q;
+        cx.setTransform(dpr * sc, 0, 0, dpr * sc, dpr * (x - sc * bcx), dpr * (y - sc * bcy)); soft(1); cx.drawImage(cuts[3], m.x, m.y); }
+      else if (e < tT) { const p = eTrav((e - tC) / 360), kk = k * sS + (kEnd - k * sS) * p, x = pcx + (tx - pcx) * p, y = pcy + (ty - pcy) * p;
+        cx.setTransform(dpr * kk, 0, 0, dpr * kk, dpr * (x - kk * bcx), dpr * (y - kk * bcy));
+        cx.globalAlpha = p > .82 ? Math.max(0, 1 - (p - .82) / .18) : 1; soft(1 - p); cx.drawImage(cuts[3], m.x, m.y); cx.globalAlpha = 1;
+        if (p > .86) land(); }
+      else if (e < tE) { land(); if (io.playState !== 'idle') io.cancel(); plateAt(1 - bez(.2, .6, .2, 1)((e - tT) / 520)); }
+      else { cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); A.busy = false; if (fc) fc.classList.remove('tsp-atbon'); if (rv) rv.classList.remove('tsp-atbrv'); return; }
+      off(); cx.setTransform(1, 0, 0, 1, 0, 0); requestAnimationFrame(fr);
+    };
+    requestAnimationFrame(fr);
+  }
   _atbMode() { return 'fold'; } // ADD TO BAG: 'fold' = winkelvouw (keuze Mayara 17 dec), 'quiet' = Stilte (getal licht oranje op)
   _atbKey(card, kd) { // alleen vouwen als de kaart zijn ghost-foto (slide 1) laat zien
     try { const nc = card && card.querySelector('.tsp-nc'), t = nc && nc.querySelector('.tsp-trk'); if (!kd || !t || t.scrollLeft > 4) return null;
       if ([...nc.querySelectorAll('.tsp-nh')].some((x) => +getComputedStyle(x).opacity > .05)) return null;
-      const FR = {"54018df2dd74f501a35b81d0567a99f2":"tee-onyx","6c60e1f2fcea2511dd475f490e957c76":"tee-bone","c375d344c483679ee8c6d8f53a7dc798":"tee-olive","b5028c4268f77397ba2f4a7d61a3dc93":"hoodie-onyx","d4983cc899146bb880ddd695ba03f8d5":"hoodie-bone","9926dda252a0e0d0fa927f6e882cc81c":"hoodie-olive","0c0b0faf6cd2774a577433491cda83e3":"sweatpants-onyx","3e0ffe1c492381410bb502aaeff34e29":"sweatpants-bone","f625d07a8bebef88555349d828ab6660":"sweatpants-olive"};
+      const FR = {"54018df2dd74f501a35b81d0567a99f2":"tee-onyx","6c60e1f2fcea2511dd475f490e957c76":"tee-bone","c375d344c483679ee8c6d8f53a7dc798":"tee-olive","b5028c4268f77397ba2f4a7d61a3dc93":"hoodie-onyx","d4983cc899146bb880ddd695ba03f8d5":"hoodie-bone","9926dda252a0e0d0fa927f6e882cc81c":"hoodie-olive","0c0b0faf6cd2774a577433491cda83e3":"sweatpants-onyx","3e0ffe1c492381410bb502aaeff34e29":"sweatpants-bone","f625d07a8bebef88555349d828ab6660":"sweatpants-olive","52afbb63e526b6830a3a2db258782abc":"cap-onyx","f55d2ad433db8c662507bdcfdc954f39":"cap-bone","29f7c667e4ce608fc594a48326418b49":"cap-olive"};
       const im = [...t.firstElementChild.querySelectorAll('img')].find((x) => +getComputedStyle(x).opacity > .5); const id = im && (im.getAttribute('src') || '').match(/(?:_blob|^c|\/c)\/(\w+)/);
       if (!this._frR) { const R = {}; for (const o in FR) { R[o] = FR[o]; const v = TSP_IMG[o]; if (v) v.forEach((x) => { if (x) R[x] = FR[o]; }); } this._frR = R; }
       const k = id && this._frR[id[1]]; return k && k.startsWith(kd) ? k : null; } catch (e) { return null; }
@@ -2713,7 +2757,7 @@ class Component extends DCLogic {
         const nmEl = card ? [...card.querySelectorAll('span')].find((x) => /^41 DAYS /.test(x.textContent.trim()) && x.children.length === 0) : null;
         const nm = nmEl ? nmEl.textContent.trim() : '41 DAYS HOODIE';
         const done = () => this._addItems([nm]);
-        const kd = (nm.match(/HOODIE|TEE|SWEATPANTS/) || [''])[0].toLowerCase(), key = this._atbKey(card, kd);
+        const kd = (nm.match(/HOODIE|TEE|SWEATPANTS|CAP/) || [''])[0].toLowerCase(), key = this._atbKey(card, kd);
         const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (this._atbMode() !== 'fold' || rm || !key || !img || !this.bagEl || !this.fxEl) { done(); this._atbGlow(); return; }
         this._atbFold(img, key, done);
