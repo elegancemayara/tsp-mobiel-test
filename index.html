@@ -559,8 +559,8 @@ header.tsp-hd.back .tsp-mnb,header.tsp-hd.back .hd-r>button[data-c="Bag"]{opacit
 .tsp-mpanel nav a{min-height:84px!important;font-size:22px!important;letter-spacing:.14em!important;justify-content:space-between;gap:16px;opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .6s cubic-bezier(.22,1,.36,1)}
 .tsp-mpanel nav a::after{font-size:10px;font-weight:600;letter-spacing:.26em;color:#6B6B64;white-space:nowrap}
 .tsp-mpanel nav a:nth-child(1)::after{content:"41 DAYS"}
-.tsp-mpanel nav a:nth-child(2)::after{content:"FIVE PIECES"}
-.tsp-mpanel nav a:nth-child(3)::after{content:"WHERE IT BEGAN"}
+.tsp-mpanel nav a:nth-child(2)::after{content:"THE PIECES"}
+.tsp-mpanel nav a:nth-child(3)::after{content:"FULL COLLECTION"}
 header.tsp-hd[data-mnu="1"] .tsp-mpanel nav a{opacity:1;transform:none}
 header.tsp-hd[data-mnu="1"] .tsp-mpanel nav a:nth-child(2){transition-delay:.06s}
 header.tsp-hd[data-mnu="1"] .tsp-mpanel nav a:nth-child(3){transition-delay:.12s}
@@ -1680,6 +1680,21 @@ img::before{content:"";display:block;width:100%;height:100%;background:rgba(128,
 .tsp-ayn .sv{background:#D2672E;color:#fff;font-size:9px;font-weight:600;letter-spacing:.22em;padding:6px 9px;line-height:1;white-space:nowrap;margin-left:auto;align-self:center}
 .tsp-ayn .sv[data-t=""]{display:none}
 .tsp-ay3 .tsp-ayn{align-items:center}
+@media (min-width:1024px){
+/* 21 dec Mayara: ondertitels in het desktopmenu (zoals mobiel) */
+.tsp-mnb+nav a{display:inline-flex;flex-direction:column;align-items:center}
+.tsp-mnb+nav a:nth-child(-n+3)::after{display:block;margin-top:5px;font-size:8px;font-weight:600;letter-spacing:.26em;line-height:1;color:#8A887F;white-space:nowrap}
+.tsp-mnb+nav a:nth-child(1)::after{content:"41 DAYS"}
+.tsp-mnb+nav a:nth-child(2)::after{content:"THE PIECES"}
+.tsp-mnb+nav a:nth-child(3)::after{content:"FULL COLLECTION"}
+html[lang="nl"] .tsp-mnb+nav a:nth-child(1)::after{content:"41 DAGEN"}
+html[lang="nl"] .tsp-mnb+nav a:nth-child(2)::after{content:"DE STUKKEN"}
+html[lang="nl"] .tsp-mnb+nav a:nth-child(3)::after{content:"HELE COLLECTIE"}
+}
+@media (min-width:1024px) and (max-width:1279px){.tsp-mnb+nav a:nth-child(-n+3)::after{letter-spacing:.1em;font-size:7.5px}html[lang="nl"] .tsp-mnb+nav a::after{display:none!important}html[lang="nl"] .tsp-mnb+nav a{align-items:flex-start}}
+html[lang="nl"] .tsp-mpanel nav a:nth-child(1)::after{content:"41 DAGEN"}
+html[lang="nl"] .tsp-mpanel nav a:nth-child(2)::after{content:"DE STUKKEN"}
+html[lang="nl"] .tsp-mpanel nav a:nth-child(3)::after{content:"HELE COLLECTIE"}
 </style>
 </helmet>
 <div ref="{{rootRef}}" onClick="{{goClick}}" style="width: 100%; background: #080B0D; color: #F2F2F0; font-family: 'Archivo', sans-serif; overflow-x: clip; --g: 4%; --g2: 4%">
