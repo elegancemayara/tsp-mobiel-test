@@ -1903,17 +1903,22 @@ html[lang="nl"] .tsp-mpanel nav a:nth-child(3)::after{content:"HELE COLLECTIE"}
  .rk .panel #rk-pV{min-height:32px;margin-top:-4px;font-size:11px;letter-spacing:.14em}
  .rk .nx{position:static;display:contents}
  .rk .nx #rk-back{position:absolute;left:12px;bottom:calc(100% + var(--rkbx,10px));width:40px;height:40px}
- .rk .nx .arrows{position:absolute;left:12px;right:12px;bottom:calc(100% + var(--rknx,10px));justify-content:space-between;pointer-events:none}
- .rk .nx .ar{width:40px;height:40px;pointer-events:auto}
+ .rk .nx .arrows{position:absolute;left:0;right:0;bottom:calc(100% + var(--rknx,10px));justify-content:space-between;pointer-events:none}
+ .rk .nx .ar,.rk .nx .ar:hover{width:48px;height:64px;border:0;background:none;color:var(--onyx);pointer-events:auto;filter:drop-shadow(0 0 1px #E4E2E0) drop-shadow(0 0 2px #E4E2E0)}
+ .rk .nx .ar svg{width:26px;height:26px}
+ .rk .nx #rk-pp{justify-items:start;padding-left:4px}.rk .nx #rk-pn{justify-items:end;padding-right:4px}
 }
 @media(max-width:820px) and (min-height:780px){.rk .panel .desc{display:block}}
-/* lage telefoons: kleur en maat op een regel, zodat het stuk ook daar groter wordt */
-@media(max-width:820px) and (max-height:700px){
- .rk .panel{grid-template-columns:auto minmax(0,1fr)}
- .rk .panel>*{grid-column:1/-1}
- .rk .panel #rk-pC{grid-column:1;gap:4px}.rk .panel #rk-pS{grid-column:2;gap:4px}
- .rk .panel #rk-pC .co{flex:none;width:36px;padding:0;justify-content:center;font-size:0;gap:0}
- .rk .panel #rk-pS .sz{min-width:0;font-size:13px}
+/* lagere telefoons: dezelfde twee rijen, alles iets lager, zodat het stuk groot blijft */
+@media(max-width:820px) and (max-height:760px){
+ #rk-rail.open{--rkrail:42px}
+ .rk .nx #rk-back{width:34px;height:34px}
+ .rk .panel{padding:10px 20px 4px}
+ .rk .panel .top{min-height:22px}
+ .rk .panel .co,.rk .panel .sz{height:36px;font-size:13px}
+ .rk .panel .co i{width:20px;height:20px}
+ .rk .panel #rk-pA{min-height:44px}
+ .rk .panel #rk-pV{min-height:28px;margin-top:-6px}
 }
 </style>
 </helmet>
@@ -2612,9 +2617,9 @@ function delta(i){const a=sws[i],b=hsw(),r=items[i].getBoundingClientRect(),h=$(
 // size the front piece to the free space, whatever its shape
 // height for one front piece in the free space, whatever its shape
 function hh(k){const p=P[k],m=mob(),D=p.t==='clip'?46:34,room=(m?H()-$('hang').offsetTop-$('panel').offsetHeight-10:H()*.72)-D,wide=W()*(m?.84:.34)*(p.t==='cap'?.7:1);return Math.min(room/p.h,wide/(p.h*p.r))}
-function fit(){if(cur<0)return;const t=$('hang').offsetTop,f=H()-$('panel').offsetHeight;$('hang').style.setProperty('--rkHH',hh(RAIL[cur].k)+'px');$('panel').style.setProperty('--rknx',f-t-56+'px');$('panel').style.setProperty('--rkbx',f-44+'px')}
+function fit(){if(cur<0)return;const t=$('hang').offsetTop,f=H()-$('panel').offsetHeight;$('hang').style.setProperty('--rkHH',hh(RAIL[cur].k)+'px');$('panel').style.setProperty('--rknx',(f-t)/2-32+'px');$('panel').style.setProperty('--rkbx',f-(t+$('back').offsetHeight)/2+'px')}
 // on a phone the open piece gets the whole screen below the header
-function full1(){if(!mob())return;const hd=A.hd?A.hd.getBoundingClientRect():0,y=R.getBoundingClientRect().top-Math.max(0,hd?hd.bottom:0);if(Math.abs(y)>2)scrollBy({top:y,behavior:RM?'auto':'smooth'})}
+function full1(again){if(!mob())return;const hd=A.hd?A.hd.getBoundingClientRect():0,y=R.getBoundingClientRect().top-Math.max(0,hd?hd.bottom:0);if(Math.abs(y)>1&&(!again||Math.abs(y)<60))scrollBy({top:y,behavior:RM?'auto':'smooth'});if(!again)setTimeout(()=>{if(cur>=0&&!dg)full1(1)},950)}
 function show(i,keep){cur=i;const x=RAIL[i],p=P[x.k];if(keep){keep.style.cssText=keep.css;$('hang').prepend(keep)}else $('hang').innerHTML=piece(x.k,x.c);
  $('pN').textContent=full(x.k);$('pP').textContent=eur(p.p);$('pD').textContent=p.d;$('pW').textContent=p.w;
  $('pC').innerHTML=p.c.map(c=>`<button class="co" role="radio" aria-checked="${c===x.c}" data-k="${c}"><i style="background:${p.c===TWO?`linear-gradient(135deg,${HEX[c]} 50%,${HEX.onyx} 50%)`:HEX[c]}"></i>${c[0].toUpperCase()+c.slice(1)}</button>`).join('');
