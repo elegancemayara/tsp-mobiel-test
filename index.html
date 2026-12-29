@@ -2102,6 +2102,20 @@ html body [data-page="Product"] #maat svg text.tsp-szl.w{font-size:36px!importan
  #rk-looks .lh,#rk-looks .addw,#rk-looks.pair .rack{padding-left:var(--rkm)!important;padding-right:var(--rkm)!important}
  #rk-looks.pair .rack{--rkHH:min(calc(100cqh - 370px),calc((50cqw - 60px)/.713))}
 }
+/* 29 dec Mayara: line-up op desktop, knop in het midden en pijlen naast de buitenste modellen */
+@media(min-width:821px){
+ #rk-looks.all .addw{position:absolute;inset:0;margin:auto;height:fit-content;width:max(330px,min(420px,34cqw,calc((50cqw - var(--rkm) - 290px)*2)))}
+ #rk-looks.all .addw .add{padding:0 10px;white-space:nowrap}
+ #rk-looks.all .lh h3{font-size:min(clamp(26px,2.6cqw,44px),calc((50cqw - var(--rkm) - 195px)/7.4))}
+ #rk-looks.all .lh .arrows{position:absolute;left:50%;bottom:calc(118px + var(--rkay,240px));width:calc(var(--rkax,400px)*2);transform:translate(-50%,50%);justify-content:space-between;pointer-events:none}
+ #rk-looks.all .lh .ar,#rk-looks.all .lh .ar:hover{width:48px;height:64px;border:0;background:none;color:var(--onyx);pointer-events:auto}
+ #rk-looks.all .lh .ar svg{width:28px;height:28px;transition:transform .25s var(--ease)}
+ #rk-looks.all .lh .ar:first-child:hover svg{transform:translateX(-5px)}#rk-looks.all .lh .ar:last-child:hover svg{transform:translateX(5px)}
+}
+/* 29 dec 17:08 Mayara: de donkere balk CHAPTER I. hoort op desktop niet tussen USP en The Rail. Blijft als ankerpunt (hoogte 0). Terugzetten = dit blok weghalen */
+@media(min-width:901px){
+ [data-page="Home"] #stukken.rk-hd.rk-hd{height:0!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;overflow:hidden;visibility:hidden;position:relative;top:-56px}
+}
 </style>
 </helmet>
 <div ref="{{rootRef}}" onClick="{{goClick}}" style="width: 100%; background: #080B0D; color: #F2F2F0; font-family: 'Archivo', sans-serif; overflow-x: clip; --g: 4%; --g2: 4%">
@@ -2914,8 +2928,8 @@ $('ask').onclick=e=>{const b=e.target.closest('.sz');if(!b)return;const o=b.pare
 $('lb').onclick=()=>{if(!busy)setPair(0)};
 function mode(a){if(pair)setPair(0);all=a;$('looks').classList.toggle('all',a);for(const b of $('vs').children)b.setAttribute('aria-checked',(b.dataset.m==='all')===a)}
 $('vs').onclick=e=>{const b=e.target.closest('button');if(b&&!busy){mode(b.dataset.m==='all');place(1)} };mode(all);
-function place(anim){if(!stage.clientWidth)return;const n=LOOKS.length,w=stage.clientWidth,m=mob(),h=figs[0].offsetHeight;
- const at=all?a=>a===1?[m?Math.min(w*.41,h*.5):Math.min(w*.36,h*.82),.74,-3.5]:a===2?[m?Math.min(w*.235,h*.3):Math.min(w*.19,h*.43),.58,-7.5]:[0,.45,-9]:a=>a===1?[m?w*.62:Math.min(w*.33,330),m?.9:.74,m?0:-4.5]:[w*.55,.6,-4.5];
+function place(anim){if(!stage.clientWidth)return;const n=LOOKS.length,w=stage.clientWidth,m=mob(),h=figs[0].offsetHeight,x1=Math.min(w*.36,h*.82,w/2-h*.123-100);if(all&&!m){$('looks').style.setProperty('--rkax',Math.round(x1+h*.123+72)+'px');$('looks').style.setProperty('--rkay',Math.round(22+h*.405)+'px')}
+ const at=all?a=>a===1?[m?Math.min(w*.41,h*.5):x1,.74,-3.5]:a===2?[m?Math.min(w*.235,h*.3):x1*.525,.58,-7.5]:[0,.45,-9]:a=>a===1?[m?w*.62:Math.min(w*.33,330),m?.9:.74,m?0:-4.5]:[w*.55,.6,-4.5];
  figs.forEach((f,i)=>{let d=((i-lk)%n+n)%n;if(d>n/2)d-=n;const a=Math.abs(d),on=a===0||a===1&&(all||!m)||a===2&&all,[x,z,y]=at(a);f.style.transform=a?`translate(${Math.sign(d)*x}px,${y}%) scale(${z})`:'none';f.style.opacity=on?1:0;f.style.zIndex=5-a;f.style.pointerEvents=on?'':'none';f.tabIndex=on&&(a||all)?0:-1;f.classList.toggle('on',!a);f.setAttribute('aria-label',a||!all?LOOKS[i].n+' in '+LOOKS[i].c:'See both pieces of '+LOOKS[i].n);
   if(anim&&on){f.classList.remove('mv');void f.offsetWidth;f.classList.add('mv')} });
  [...$('thumbs').children].forEach((b,i)=>b.setAttribute('aria-current',i===lk))}
