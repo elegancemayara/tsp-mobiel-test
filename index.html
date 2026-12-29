@@ -2079,6 +2079,29 @@ html body [data-page="Product"] #maat svg text.tsp-szl.w{font-size:36px!importan
 .tsp-cf input[aria-invalid="true"],.tsp-cf textarea[aria-invalid="true"],form input[aria-invalid="true"]{outline:1px solid currentColor;outline-offset:-1px}
 .tsp-toast{position:fixed;left:0;right:0;margin:0 auto;width:fit-content;bottom:24px;z-index:2147483000;transform:translateY(12px);opacity:0;max-width:min(560px,calc(100vw - 40px));box-sizing:border-box;padding:16px 20px;background:#F2F2F0;color:#080B0D;border:1px solid #080B0D;font:600 11px/1.6 Archivo,sans-serif;letter-spacing:.18em;text-align:center;transition:opacity .4s,transform .4s;pointer-events:none}
 .tsp-toast.on{opacity:1;transform:translateY(0)}
+/* 29 dec Mayara: rek en looks op de rasterlijn van de koppen erboven */
+#rk-rail,#rk-looks{--rkm:4cqw}
+@media(min-width:901px){
+ #rk-rail{--rkm:max(4cqw,calc((100cqw - ((var(--tsp-vh,760px) - 395px) / 1.2 * 5 + 64px)) / 2))}
+ #rk-looks{--rkm:max(5cqw,calc((100cqw - (((var(--tsp-vh,760px) - 390px) / 1.25 + 20px) * 5 + 80px)) / 2))}
+}
+@media(min-width:821px){
+ #rk-rail .tt{left:var(--rkm)}
+ #rk-rail .foot{left:var(--rkm);right:var(--rkm)}
+ .rk .panel{right:var(--rkm)}
+ .rk #rk-hang{left:min(36cqw,calc(100cqw - var(--rkm) - min(360px,34cqw) - 48px - min(40cqh,20cqw)))}
+ #rk-looks.pair .rack::before{left:calc(var(--rkm)*-1);right:calc(var(--rkm)*-1)}
+ #rk-looks .vs{left:var(--rkm)}#rk-looks .vs button:first-child{padding-left:0}
+ #rk-looks:not(.all)>.v{padding-right:var(--rkm)}
+ #rk-looks.all .lp{left:var(--rkm);right:var(--rkm)}
+ #rk-looks.pair #rk-lb{left:var(--rkm)}
+}
+@media(min-width:761px) and (max-width:820px){
+ #rk-rail .tt,#rk-looks.pair #rk-lb{left:var(--rkm)}
+ #rk-rail .foot,#rk-looks .vs{left:var(--rkm);right:var(--rkm)}
+ #rk-looks .lh,#rk-looks .addw,#rk-looks.pair .rack{padding-left:var(--rkm)!important;padding-right:var(--rkm)!important}
+ #rk-looks.pair .rack{--rkHH:min(calc(100cqh - 370px),calc((50cqw - 60px)/.713))}
+}
 </style>
 </helmet>
 <div ref="{{rootRef}}" onClick="{{goClick}}" style="width: 100%; background: #080B0D; color: #F2F2F0; font-family: 'Archivo', sans-serif; overflow-x: clip; --g: 4%; --g2: 4%">
@@ -2892,7 +2915,7 @@ $('lb').onclick=()=>{if(!busy)setPair(0)};
 function mode(a){if(pair)setPair(0);all=a;$('looks').classList.toggle('all',a);for(const b of $('vs').children)b.setAttribute('aria-checked',(b.dataset.m==='all')===a)}
 $('vs').onclick=e=>{const b=e.target.closest('button');if(b&&!busy){mode(b.dataset.m==='all');place(1)} };mode(all);
 function place(anim){if(!stage.clientWidth)return;const n=LOOKS.length,w=stage.clientWidth,m=mob(),h=figs[0].offsetHeight;
- const at=all?a=>a===1?[m?Math.min(w*.41,h*.5):Math.min(w*.37,h*.42),.74,-3.5]:a===2?[m?Math.min(w*.235,h*.3):Math.min(w*.2,h*.23),.58,-7.5]:[0,.45,-9]:a=>a===1?[m?w*.62:Math.min(w*.33,330),m?.9:.74,m?0:-4.5]:[w*.55,.6,-4.5];
+ const at=all?a=>a===1?[m?Math.min(w*.41,h*.5):Math.min(w*.36,h*.82),.74,-3.5]:a===2?[m?Math.min(w*.235,h*.3):Math.min(w*.19,h*.43),.58,-7.5]:[0,.45,-9]:a=>a===1?[m?w*.62:Math.min(w*.33,330),m?.9:.74,m?0:-4.5]:[w*.55,.6,-4.5];
  figs.forEach((f,i)=>{let d=((i-lk)%n+n)%n;if(d>n/2)d-=n;const a=Math.abs(d),on=a===0||a===1&&(all||!m)||a===2&&all,[x,z,y]=at(a);f.style.transform=a?`translate(${Math.sign(d)*x}px,${y}%) scale(${z})`:'none';f.style.opacity=on?1:0;f.style.zIndex=5-a;f.style.pointerEvents=on?'':'none';f.tabIndex=on&&(a||all)?0:-1;f.classList.toggle('on',!a);f.setAttribute('aria-label',a||!all?LOOKS[i].n+' in '+LOOKS[i].c:'See both pieces of '+LOOKS[i].n);
   if(anim&&on){f.classList.remove('mv');void f.offsetWidth;f.classList.add('mv')} });
  [...$('thumbs').children].forEach((b,i)=>b.setAttribute('aria-current',i===lk))}
